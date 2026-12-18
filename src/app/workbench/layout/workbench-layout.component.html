@@ -10,9 +10,6 @@
       @if (showUploads) {
         <a mat-list-item routerLink="/workbench/uploads">Uploads</a>
       }
-      @if (showBrowse) {
-        <a mat-list-item routerLink="/workbench/browse">Browse</a>
-      }
       <mat-divider></mat-divider>
       <a mat-list-item routerLink="/workbench/user">My Account</a>
       <a mat-list-item (click)="logout()">Logout</a>

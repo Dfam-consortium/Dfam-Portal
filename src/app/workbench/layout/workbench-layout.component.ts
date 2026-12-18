@@ -12,7 +12,6 @@ export class WorkbenchLayoutComponent implements OnInit {
 
   showUsers = false;
   showUploads = false;
-  showBrowse = false;
 
   constructor(private authService: AuthService, private router: Router) { }
 
@@ -20,7 +19,6 @@ export class WorkbenchLayoutComponent implements OnInit {
     this.authService.currentUser.subscribe(user => {
       this.showUsers = (user.role === 'administrator');
       this.showUploads = (user.role === 'administrator' || user.role === 'curator' || user.role === 'submitter');
-      this.showBrowse = (user.role === 'administrator' || user.role === 'curator');
     });
   }
 

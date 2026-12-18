@@ -5,8 +5,6 @@ import { WorkbenchLayoutComponent } from './layout/workbench-layout.component';
 import { WorkbenchUserComponent } from './user/user.component';
 import { WorkbenchUsersComponent } from './users/users.component';
 import { WorkbenchUploadsComponent, CanDeactivateWorkbenchUploadsComponent } from './uploads/uploads.component';
-import { WorkbenchBrowseComponent } from './browse/browse.component';
-import { WorkbenchFamilyComponent, CanDeactivateWorkbenchFamilyComponent } from './family/family.component';
 
 import { AuthService } from '../shared';
 
@@ -15,9 +13,11 @@ const SECURE_ROUTES: Routes = [
   { path: 'users', component: WorkbenchUsersComponent },
   { path: 'uploads', component: WorkbenchUploadsComponent,
     canDeactivate: [CanDeactivateWorkbenchUploadsComponent] },
-  { path: 'browse', component: WorkbenchBrowseComponent },
-  { path: 'family/:id', component: WorkbenchFamilyComponent,
-    canDeactivate: [CanDeactivateWorkbenchFamilyComponent] },
+  // Family editing is off: from Dfam 5.1 families are curated in the review database,
+  // and the Backend API refuses PATCH /families (the user, 2026-12-18). The old
+  // workbench addresses lead to the public pages.
+  { path: 'browse', redirectTo: '/browse' },
+  { path: 'family/:id', redirectTo: '/family/:id' },
 ];
 
 const routes: Routes = [
@@ -30,7 +30,6 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
   providers: [
-    CanDeactivateWorkbenchFamilyComponent,
     CanDeactivateWorkbenchUploadsComponent,
   ],
 })
