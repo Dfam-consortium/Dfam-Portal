@@ -23,13 +23,13 @@ export class HomeComponent implements OnInit {
 
   searchSequence: string;
   searchSequenceAssemblies: any[] = [];
-  searchSequenceAssembly = 'hg38';
+  searchSequenceAssembly = 'GCF_000001405.40';
   searchSubmitting: boolean;
 
 
   assemblies: any[] = [];
   annotations = {
-    assembly: 'hg38',
+    assembly: 'GCF_000001405.40',
     chromosome: '',
     start: '',
     end: '',
@@ -107,7 +107,7 @@ export class HomeComponent implements OnInit {
 
   onExampleSearch() {
     this.searchSequence = SearchSequenceComponent.example.sequence;
-    this.searchSequenceAssembly = 'hg38';
+    this.searchSequenceAssembly = 'GCF_000001405.40';
   }
 
   onGotoAnnotations() {
@@ -121,7 +121,7 @@ export class HomeComponent implements OnInit {
   }
 
   onExampleAnnotations() {
-    this.annotations.assembly = 'hg38';
+    this.annotations.assembly = 'GCF_000001405.40';
     this.annotations.chromosome = 'chr3';
     this.annotations.start = '147733000';
     this.annotations.end = '147766820';

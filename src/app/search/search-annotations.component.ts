@@ -115,7 +115,7 @@ export class SearchAnnotationsComponent implements OnInit {
   }
 
   onReset() {
-    this.search.assembly = 'hg38';
+    this.search.assembly = 'GCF_000001405.40';
     this.search.chromosome = '';
     this.search.start = '';
     this.search.end = '';
@@ -124,7 +124,7 @@ export class SearchAnnotationsComponent implements OnInit {
   }
 
   onExample() {
-    this.search.assembly = 'hg38';
+    this.search.assembly = 'GCF_000001405.40';
     this.search.chromosome = 'chr3';
     this.search.start = '147733000';
     this.search.end = '147766820';

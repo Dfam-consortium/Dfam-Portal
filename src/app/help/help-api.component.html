@@ -78,14 +78,15 @@ my $ua = LWP::UserAgent-&gt;new;
 
 my $uri = URI-&gt;new('https://dfam.org/api/annotations');
 $uri-&gt;query_form(
-  # Chromosome 3 in the human genome (hg38)
-  assembly =&gt; 'hg38', chrom =&gt; 'chr3',
+  # Chromosome 3 in the human genome (GRCh38.p14, GCF_000001405.40;
+  # chr3 is another name for its sequence NC_000003.12)
+  assembly =&gt; 'GCF_000001405.40', chrom =&gt; 'chr3',
 
   # Base pairs 147733000-147766820
   start =&gt; 147733000, end =&gt; 147766820,
 
-  # Non-redundant hits for HAL1ME only
-  family =&gt; 'HAL1ME', nrph =&gt; 'true');
+  # Non-redundant hits for HAL1ME (DF000000157) only
+  family =&gt; 'DF000000157', nrph =&gt; 'true');
 
 my $response = $ua-&gt;get($uri);
 
