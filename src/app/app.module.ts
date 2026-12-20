@@ -12,6 +12,7 @@ import {MatRadioModule} from '@angular/material/radio';
 import {MatTabsModule} from '@angular/material/tabs';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatToolbarModule} from '@angular/material/toolbar';
+import { ClipboardModule } from '@angular/cdk/clipboard';
 
 // Third-party Imports
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
@@ -32,6 +33,7 @@ import { FamilyComponent } from './family/family.component';
 import { FamilySummaryComponent } from './family/family-summary.component';
 import { FamilyBrowserComponent } from './family/family-browser.component';
 import { FamilyModelComponent } from './family/family-model.component';
+import { FamilyFeaturesComponent } from './family/family-features.component';
 import { FamilyAnnotationsComponent } from './family/family-annotations.component';
 import { FamilyDownloadComponent } from './family/family-download.component';
 import { FamilyDownloadButtonComponent } from './family/family-download-button.component';
@@ -101,6 +103,7 @@ const globalRippleConfig: RippleGlobalOptions = {
         FamilySummaryComponent,
         FamilyBrowserComponent,
         FamilyModelComponent,
+        FamilyFeaturesComponent,
         FamilyAnnotationsComponent,
         FamilyDownloadComponent,
         FamilyDownloadButtonComponent,
@@ -146,6 +149,7 @@ const globalRippleConfig: RippleGlobalOptions = {
         MatMenuModule,
         MatTabsModule,
         MatToolbarModule,
+        ClipboardModule,
         NgxMatSelectSearchModule,
         BrowserModule,
         SharedModule,

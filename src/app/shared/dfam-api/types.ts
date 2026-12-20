@@ -28,10 +28,57 @@ export class Family {
     comment?: string;
   }[];
   clades: string[];
-  features: any[];
-  coding_seqs: any[];
+  features: FamilyFeature[];
+  coding_seqs: CodingSequence[];
 
   is_raw: boolean;
+}
+
+// One attribute of a family feature, e.g. {attribute: 'evalue', value: '1e-30'}.
+// Values are always strings.
+export interface FamilyFeatureAttribute {
+  attribute: string;
+  value: string;
+}
+
+// A feature on the family consensus (1-based, closed, model_start_pos <= model_end_pos).
+// 'protein_match' features are computed BlastX hits against the TE protein
+// database; their attributes are evalue, orientation ('+'/'-'), prot_start,
+// prot_end and prot_segments (comma-separated start,end pairs on the consensus).
+export interface FamilyFeature {
+  type: string;
+  description: string | null;
+  model_start_pos: number;
+  model_end_pos: number;
+  label: string | null;
+  attributes: FamilyFeatureAttribute[];
+}
+
+// A curated coding sequence on the family consensus. Coordinates are 1-based
+// and closed. On the minus strand (reverse) the API gives each exon as
+// start > end and lists exons in translation order (descending); start/end
+// are then the first and last translated bases (start > end).
+export interface CodingSequence {
+  product: string;
+  translation: string | null;
+  description: string | null;
+  start: number;
+  end: number;
+  exon_count: number | null;
+  exon_starts: number[] | null;
+  exon_ends: number[] | null;
+  reverse: boolean;
+  external_reference?: string | null;
+  // Present for families from Dfam 2/3 (computed by the protein pipeline).
+  protein_type?: string | null;
+  stop_codons?: number | null;
+  frameshifts?: number | null;
+  gaps?: number | null;
+  percent_identity?: number | null;
+  left_unaligned?: number | null;
+  right_unaligned?: number | null;
+  classification_id?: number | null;
+  align_data?: string | null;
 }
 
 export class FamilySummary {

@@ -6,6 +6,7 @@ import { FamilyComponent } from './family/family.component';
 import { FamilySummaryComponent } from './family/family-summary.component';
 import { FamilyBrowserComponent } from './family/family-browser.component';
 import { FamilyModelComponent } from './family/family-model.component';
+import { FamilyFeaturesComponent } from './family/family-features.component';
 import { FamilyAnnotationsComponent } from './family/family-annotations.component';
 import { FamilyDownloadComponent } from './family/family-download.component';
 import { SearchComponent } from './search/search.component';
@@ -45,6 +46,7 @@ export const PUBLIC_ROUTES: Routes = [
   { path: 'family/:id', component: FamilyComponent, children: [
     { path: '', redirectTo: 'summary', pathMatch: 'full' },
     { path: 'summary', component: FamilySummaryComponent },
+    { path: 'features', component: FamilyFeaturesComponent },
     { path: 'browser', component: FamilyBrowserComponent },
     { path: 'model', component: FamilyModelComponent },
     { path: 'annotations', component: FamilyAnnotationsComponent },

@@ -11,7 +11,7 @@
   <p>Each family in Dfam is represented on the website by a single page. The URL
   for the page ( e.g. http://dfam.org/family/DF######### ) is stable 
   and may be saved or referenced on external websites or publications.
-  Each entry page is divided into seven tabs detailed below.</p>
+  Each entry page is divided into the tabs detailed below.</p>
   <p>Families with accession numbers beginning with DF have been curated.
   Families with accessions beginning with DR are output of <em>de novo</em>
   discovery methods. <em>De novo</em> repeat libraries are often fragmented,
@@ -76,6 +76,71 @@
   </mat-card-content>
 </mat-card>
 
+<mat-card appearance="raised" id="features">
+  <mat-card-content>
+  <h3>Features</h3>
+  <p>The Features tab lists what is known about the coding potential of the
+  family's consensus sequence: curated coding sequences, and computed matches
+  to a database of transposable element proteins. All positions are 1-based
+  and refer to the consensus sequence (see the <a routerLink="/help/family"
+  fragment="model">Model</a> tab). If a family has neither, the tab says so.</p>
+
+  <h4>Coding Sequences</h4>
+  <p>For some families we provide a curated set of TE-derived proteins. Most
+  come from the family's Repbase entry or from the Dfam protein curation of
+  earlier releases. This is a non-redundant set, so many families do not have a
+  coding sequence of their own. For those that do, each coding sequence lists:</p>
+  <div data-layout="row">
+    <div data-layout="column" flex-offset="2">
+      <div><strong>Product: </strong>A unique (within Dfam) identifier for the protein encoded by this coding sequence.</div>
+      <div><strong>Protein type: </strong>Shown for some older families: a short keyword for the protein type, or "unk" for unknown. The commonly used types are:
+<ul>
+<li>gag - Group antigens retroviral polyprotein.</li>
+<li>pol - Reverse transcriptase, RNase H and integrase functions.</li>
+<li>env - Envelope retroviral protein.</li>
+<li>yr - Tyrosine recombinase.</li>
+<li>tp - Transposase (integrase).</li>
+<li>atp - ATP-dependent DNA binding protein.</li>
+<li>int - Integrase.</li>
+<li>pro - Protease.</li>
+<li>hel - Helicase.</li>
+<li>eg - Exapted gene.</li>
+<li>p# - Used when a family contains more than one protein of unknown function. This makes the product name unique and gives the order in which the coding region is found within the family (e.g. IS3EU-5_DR_p1 and IS3EU-5_DR_p2).</li>
+</ul>
+</div>
+      <div><strong>Description: </strong>A short description of the protein, such as the protein domains it contains.</div>
+      <div><strong>Location: </strong>The coding region on the consensus, in the notation of
+      EMBL/GenBank feature tables: <code>start..end</code> for a single exon,
+      <code>join(a..b,c..d)</code> for several exons (listed in ascending order),
+      and <code>complement(...)</code> when the coding sequence is on the minus strand.</div>
+      <div><strong>Strand: </strong>The strand of the coding sequence relative to the consensus ('+' or '-').</div>
+      <div><strong>Exons: </strong>The number of exons.</div>
+      <div><strong>Length: </strong>The length of the coding region in nucleotides and of the protein in amino acids.</div>
+      <div><strong>Translation: </strong>An expandable panel with the amino acid sequence of the protein. The copy button copies it to the clipboard.</div>
+      <div><strong>Identity, stop codons, frameshifts, gaps, left/right unaligned: </strong>Shown for some older
+      families, whose coding sequences were found by aligning a known protein to the consensus: details of that
+      alignment (percent identity, the numbers of stop codons, frameshifts and gaps, and the lengths left unaligned
+      at the left and right ends).</div>
+    </div>
+  </div>
+
+  <h4>Protein Matches (computed)</h4>
+  <p>Matches of the consensus to the Dfam database of transposable element
+  proteins, found by BlastX. Unlike the coding sequences above, these are
+  computed automatically, for uncurated (DR) families too, and are not
+  reviewed: they indicate homology to known TE proteins, and may be partial,
+  overlapping or on the opposite strand to a curated coding sequence. Each
+  match lists the protein and its classification, the region of the consensus
+  it covers (with the aligned blocks if the alignment is split, e.g. by
+  frameshifts or introns), the strand, the aligned range of the protein, and
+  the E-value of the match.</p>
+
+  <h4>Other Features</h4>
+  <p>Other annotated features of the consensus, such as transcription factor
+  binding sites or sequence-specific structures, when a family has them.</p>
+  </mat-card-content>
+</mat-card>
+
 <mat-card appearance="raised" id="tebrowser">
   <mat-card-content>
     <h3>TE Browser</h3>
@@ -88,7 +153,9 @@
     <p>
 <p>
   The <strong>TE Browser</strong> tab now consolidates the content previously found in the separate 
-  <em>SEED</em>, <em>FEATURES</em>, and <em>RELATIONSHIPS</em> tabs into a single interactive visualization.
+  <em>SEED</em> and <em>RELATIONSHIPS</em> tabs, and the feature map of the old <em>FEATURES</em> tab,
+  into a single interactive visualization. The coding sequences and protein matches themselves are
+  listed on the <a routerLink="/help/family" fragment="features">Features</a> tab.
   For a quick overview of these changes, please watch the following video:
 </p>
 
@@ -487,56 +554,6 @@ At higher zoom levels, this track reveals amino acid alignment details, using sh
   </mat-card-content>
 </mat-card> -->
 
-<!-- <mat-card appearance="raised" id="features">
-  <mat-card-content>
-  <h3>Features</h3>
-  <p>Some families in Dfam include a curated set of known coding sequences,
-  high-scoring matches to a protein database, or specific known sequence
-  features. For these families a feature map is generated depicting the
-  location of each feature within the family.  Target site duplications (TSD)
-  will also be depicted on either side of the scale if applicable to the family.
-  Hovering over the TSD will display the consensus sequence if a composition
-  preference is known or a string of N's if only a length is known.</p>
- 
-  <img class="resizing" src="/assets/images/screenshots/feature.png" alt="Example Feature Visualization.">
-
-  <h4>Coding Sequences</h4>
-  <p>For some families we provide details on a curated set of TE derived proteins.  This
-is a non-redundant set, therefore many families may not have a coding sequence directly associated with them.  For those that do, this section provides the following details:</p>
-  <div data-layout="row">
-    <div data-layout="column" flex-offset="2">
-      <div><strong>Product: </strong>A unique (within Dfam) identifier for the amino acid sequence produced by this coding sequence.</div>
-      <div><strong>Description: </strong>A short description of the coding sequence.</div>
-      <div><strong>Protein Type: </strong>An short keyword for the protein type or "unk" for unknown.  Here are the commonly used types:
-<ul>
-<li>gag	- Group Antigens retroviral polyprotein.
-<li>pol	- Reverse transcriptase, RNase-H and integrase functions.
-<li>env	- Envelope retroviral protein.
-<li>yr - Tyrosine Recombinase.
-<li>tp - Transposase (integrase).
-<li>atp	- ATP-dependent DNA binding protein.
-<li>int	- Integrase
-<li>pro	-
-<li>hel	- Helicase
-<li>eg - Exapted gene	
-<li>p# - Used when a family contains more than one protein of unknown function.  This is used to make the product name unique and indicate the order in which the coding region is found within the family ( e.g. IS3EU-5_DR_p1 and IS3EU-5_DR_p2 ).
-</ul>
-</div>
-
-      <div><strong>Tranlsation: </strong>A drop-down box containing the amino acid sequence translated from the family coding sequence.</div>
-      <div><strong>Frameshifts: </strong>The number of frameshifts detected.</div>
-      <div><strong>Stop Codons: </strong>The count of stop codons present in the final alignment.</div>
-      <div><strong>Exons: </strong>The number of exons.</div>
-      <div><strong>Strand: </strong>The strand of the coding sequence relative to the family ( '+' or '-' ).</div>
-    </div>
-  </div>
-
-  <h4>Features</h4>
-  <p>In this section generic features such as transcription factor binding sites and
-  sequence-specific structures are shown.</p>
-
-  </mat-card-content>
-</mat-card> -->
 
 
 <!-- <mat-card appearance="raised" id="relationships">
