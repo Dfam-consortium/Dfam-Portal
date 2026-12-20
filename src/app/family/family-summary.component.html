@@ -54,6 +54,9 @@
   <div data-layout="row">
     <div data-layout="column" flex-offset="2">
       <p class="tight"><strong>Status:</strong> {{family.curation_state_name}} <dfam-help-icon link="/help/family#summary" [tooltip]="family.curation_state_description"></dfam-help-icon></p>
+      @if (consensusType) {
+        <p class="tight consensus-type"><strong>Consensus:</strong> {{consensusType.label}} <dfam-help-icon link="/help/family#summary" [tooltip]="consensusType.description"></dfam-help-icon></p>
+      }
       @if (family.source_method || family.source_method_description) {
         <p class="tight">
           <strong>Method:</strong>

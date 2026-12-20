@@ -50,6 +50,17 @@
     is provided to the genome assembly that was processed to discover the
     family.</p>
 
+    <h4>Curation Details - Consensus</h4>
+    <p>How the family's consensus sequence was made. Most consensus sequences
+    are <em>called from the seed alignment</em>, and are recalculated whenever
+    the seed alignment is edited. A <em>handbuilt</em> consensus was written by
+    a curator and is kept exactly as written: it is not recalculated from the
+    seed alignment. Many families that came from Repbase have a handbuilt
+    consensus, often with the consensus itself as the only sequence in the seed
+    alignment; others were adjusted by hand, for example to keep a coding
+    sequence intact. The Model tab shows the same information beside the
+    consensus.</p>
+
     <h4>Length</h4>
     <p>The sequence length of the family.  The process by which Dfam creates the consensus and profile HMM ensures that there is a one for one correspondence between the consensus and HMM match states.</p>
 
@@ -311,7 +322,8 @@ At higher zoom levels, this track reveals amino acid alignment details, using sh
   <p>
   Models in Dfam are provided in two forms: a consensus sequence and a profile
   HMM (Hidden Markov Model). Both of these models are built from the same set
-  of aligned representative sequences, termed the seed alignment.
+  of aligned representative sequences, termed the seed alignment, except for
+  a handbuilt consensus (see below).
 
   </p>
 
@@ -319,6 +331,13 @@ At higher zoom levels, this track reveals amino acid alignment details, using sh
   <p>The consensus sequence is called from the seed alignment using a specialized
   caller.  Rather than a simple majority rule, the caller attempts to detect
   and fix miscalled mutagenic CpG sites.</p>
+  <p>A line above the sequence says how this family's consensus was made:
+  <em>called from the seed alignment</em> as described above (and recalculated
+  whenever the seed alignment is edited), or <em>handbuilt</em>: written by a
+  curator and kept as written, never recalculated from the seed alignment.
+  Many families that came from Repbase have a handbuilt consensus; for most of
+  them the seed alignment is the consensus itself, a single sequence. The
+  profile HMM is still built from the seed alignment.</p>
   <p>The sequence is displayed in a scrolling box with start/end base positions 
   listed for each line.  In addition, a search box is provided for highligting
   portions of the sequence.  Single positions, position ranges as well as DNA

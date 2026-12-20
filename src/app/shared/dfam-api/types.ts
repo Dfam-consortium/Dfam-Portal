@@ -9,6 +9,10 @@ export class Family {
   repeat_type_name?: string;
   repeat_subtype_name?: string;
   consensus_sequence: string;
+  // How the consensus was produced: null = called from the seed alignment;
+  // 'handbuilt' = written by a curator, not recalculated from the seed.
+  // Absent from APIs older than Dfam 5.1. See family/consensus-type.ts.
+  consensus_type?: string | null;
   author: string;
   author_list?: {name: string; orcid: string | null}[];
   date_created: string;

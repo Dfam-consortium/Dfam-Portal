@@ -3,6 +3,7 @@ import { forkJoin } from 'rxjs';
 import { FamilyModelLogoComponent } from './family-model-logo.component';
 import { ActivatedRoute } from '@angular/router';
 import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
+import { ConsensusTypeView, consensusTypeView } from './consensus-type';
 
 @Component({
     selector: 'dfam-family-model',
@@ -13,7 +14,8 @@ import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
 export class FamilyModelComponent implements OnInit {
 
   help = {
-    consensus: 'The consensus sequence called from the family\'s seed alignment.',
+    consensus: 'The family\'s consensus sequence: called from the seed alignment, or ' +
+      'handbuilt by a curator and kept as written.',
     hmm: 'Hidden Markov Model (HMM) built from the family seed alignment.',
     logo: 'Representation of the per-position residue and indel conservation of the HMM.',
     downloadLogo: 'Download the HMM logo as an image file.',
@@ -29,6 +31,7 @@ export class FamilyModelComponent implements OnInit {
   };
 
   family;
+  consensusType: ConsensusTypeView | null = null;
 
   get logoUrl() {
     const accession = this.route.parent.snapshot.params['id'];
@@ -103,6 +106,7 @@ export class FamilyModelComponent implements OnInit {
     const accession = this.route.parent.snapshot.params['id'];
     this.dfamapi.getFamily(accession).subscribe(data => {
       this.family = data;
+      this.consensusType = consensusTypeView(data.consensus_type);
     });
   }
 

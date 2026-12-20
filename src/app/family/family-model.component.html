@@ -5,6 +5,9 @@
       <h3 class="underline-span">Consensus<dfam-help-icon link="/help/family#model" [tooltip]="help.consensus"></dfam-help-icon></h3>
       <div data-layout="row">
         <div data-layout="column" flex-offset="2">
+          @if (consensusType) {
+            <p class="tight consensus-type"><strong>{{consensusType.label}}.</strong> {{consensusType.description}}</p>
+          }
           <dfam-seq-view [sequence]="family.consensus_sequence"></dfam-seq-view>
         </div>
       </div>

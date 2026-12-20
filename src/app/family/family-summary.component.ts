@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
 import { isRealDoi, doiUrl, pubmedUrl, orcidUrl } from '../shared/dfam-api/citation-links';
+import { ConsensusTypeView, consensusTypeView } from './consensus-type';
 
 @Component({
     selector: 'dfam-family-summary',
@@ -15,12 +16,13 @@ export class FamilySummaryComponent implements OnInit {
 
   help = {
     classification: 'The Dfam classification and the taxonomic specificity of the family',
-    curation: 'Current curation status, length, and TSD preference',
+    curation: 'Current curation status, how the consensus was made, length, and TSD preference',
     citations: 'List of known citations for this family',
     aliases: 'Identifiers for this family in other databases',
   };
 
   family;
+  consensusType: ConsensusTypeView | null = null;
 
   isRealDoi = isRealDoi;
   doiUrl = doiUrl;
@@ -53,6 +55,7 @@ export class FamilySummaryComponent implements OnInit {
     const accession = this.route.parent.snapshot.params['id'];
     this.dfamapi.getFamily(accession).subscribe(data => {
       this.family = data;
+      this.consensusType = consensusTypeView(data.consensus_type);
       this.family.display_classification = this.splitSemiPath(this.family.classification);
       this.family.display_clades = this.family.clades.map(cn => this.splitSemiPath(cn));
       for (let i = 0; i < this.family.clades.length; i++ ) {
