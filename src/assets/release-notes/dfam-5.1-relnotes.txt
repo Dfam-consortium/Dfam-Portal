@@ -334,21 +334,42 @@ docs/release-notes/dfam-5.1-sources.md.]]
     January 2028 (6.1?)]]
 
 
-  FamDB: one export, about half the size
+  FamDB 4.0.0: smaller files, and partitions that carry over
 
     The FamDB export contains all Dfam families, curated and uncurated,
     including the former Repbase families. HMMs in FamDB files can now be
     stored with hmmpack (https://github.com/Dfam-consortium/hmmpack), a
     lossless compressor specialized for profile HMMs that makes model data
     about three times smaller than gzip. The complete 5.1 export is about
-    99 GB (21 files), compared with 228 GB for Dfam 4.0. Reading speed is unchanged: famdb.py decodes models
-    in parallel (famdb.py families --threads, default 4). Reading
-    hmmpack-encoded files needs the pyhmmpack Python module
-    (pip install pyhmmpack). [[FamDB version number for the release.]]
+    96 GB (21 files), compared with 228 GB for Dfam 4.0. Reading speed is
+    unchanged: famdb.py decodes models in parallel (famdb.py families
+    --threads, default 4). Reading hmmpack-encoded files needs the
+    pyhmmpack Python module (pip install pyhmmpack).
+
+    The file format has changed to suit monthly releases. A partition file
+    is now identified by its contents, not by the release it came from, and
+    part of that identifier is in its name (e.g.
+    curated.hmm.0-f4945663.h5). A partition whose families have not
+    changed can therefore serve several Dfam releases, and need not be
+    downloaded again. The root file (dfam51.0.h5) records the Dfam version
+    and date, and lists the partitions that belong to the release with
+    their sizes and MD5 checksums. As before, you can install only the
+    partitions you need, together with the root file.
+
+      - famdb.py check --verify compares the installed files with the
+        checksums in the root file.
+      - utils/download_dfam.py --update downloads only the partitions
+        that are new or have changed.
+
+    Dfam 5.1 files need FamDB 4.0.0, and FamDB 4.0.0 does not read the
+    files of earlier Dfam releases: install the new famdb.py and the new
+    files together.
 
     Other FamDB changes: [[from FamDB CHANGELOG; trim]]
-      - TH lines give each taxon's thresholds from its most current
-        assembly (one line per taxon).
+
+      - TH lines give one set of thresholds per taxon. Where a taxon has
+        more than one current assembly (GRCh38 and T2T-CHM13 for human),
+        each threshold is the highest of its assemblies' values.
       - famdb.py warns, and still answers from the partitions installed,
         when a query needs partitions that are missing (exit status 3).
       - Families can be exported in Repbase's EMBL format
@@ -382,6 +403,7 @@ docs/release-notes/dfam-5.1-sources.md.]]
   Dfam API and website
 
     - HMM logos are generated on request from the family's model.
+
     [[Add user-facing items from Dfam-API CHANGELOG as needed.]]
 
 
@@ -456,7 +478,7 @@ docs/release-notes/dfam-5.1-sources.md.]]
 
 6. DESCRIPTION OF RELEASE FILES
 
-  [[UPDATE once the release files are made: names (dfam51_*), whether the
+  [[UPDATE once the release files are made: whether the
   HMM/EMBL flat files are still produced, the hmmpack note, Repbase-format
   files if shipped, infrastructure/ files.]]
 
@@ -472,9 +494,14 @@ docs/release-notes/dfam-5.1-sources.md.]]
                                    families in EMBL format.
 
   families/FamDB/
-    dfam51_*.h5.gz               - FamDB H5 partitions for use with the FamDB tool
+    dfam51.0.h5.gz               - FamDB root file, needed by every installation. It
+                                   lists the partition files of this release.
+    <component>.<N>-<id>.h5.gz   - FamDB partitions, for use with the FamDB tool
                                    (https://github.com/Dfam-consortium/FamDB), and
-                                   with RepeatMasker. This format stores the
+                                   with RepeatMasker. The component is
+                                   curated.consensus, curated.hmm,
+                                   uncurated.consensus or uncurated.hmm, and the
+                                   id identifies the contents. This format stores the
                                    family HMMs, consensus sequences, and related
                                    taxonomy data in one file format, broken up by
                                    curation status, model type, and taxonomic groups.
