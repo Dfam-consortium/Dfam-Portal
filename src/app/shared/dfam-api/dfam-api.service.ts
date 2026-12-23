@@ -443,8 +443,9 @@ export class DfamAPIService implements FamilyRepository, ClassesRepository, Taxa
       .pipe(catchError(this.handleError('getULTRAData', null)));
   }
 
+  // Every self alignment, not the API's collapsed tandem arrays: the TE browser groups them itself
   getSelfAlignData(accession: string, payload: string): Observable<any> {
-    const url = this.familyPath(accession) + '/self_alignments';
+    const url = this.familyPath(accession) + '/self_alignments?collapse=false';
     const body = {'altcha_payload': payload};
     const headers = {
       headers: new HttpHeaders({
