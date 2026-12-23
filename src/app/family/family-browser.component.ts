@@ -53,11 +53,13 @@ export class FamilyBrowserComponent implements OnInit, AfterViewInit, OnDestroy 
   private buildBrowser(): Promise<TEBrowser> {
     const container = this.browserDiv.nativeElement;
     const url = `/api/families/${this.accession}/seed?format=stockholm`;
+    const family = this.familyDataService.getFamily();
+    // Part of the family's record, so shown at once; the other tracks are searches
+    const tracks = dfamTracks({ codingSequences: family?.coding_seqs });
     return this.zone.runOutsideAngular(async () => {
       try {
-        return await createBrowser(container, { alignment: { url, format: 'stockholm' }, openFiles: false });
+        return await createBrowser(container, { alignment: { url, format: 'stockholm' }, tracks, openFiles: false });
       } catch (error) {
-        const family = this.familyDataService.getFamily();
         if (!family?.consensus_sequence) {
           throw error;
         }
@@ -65,7 +67,7 @@ export class FamilyBrowserComponent implements OnInit, AfterViewInit, OnDestroy 
         console.warn('Seed alignment not shown:', error);
         container.replaceChildren();
         return createBrowser(container, {
-          consensus: family.consensus_sequence, name: `${family.accession}.${family.version}`, openFiles: false,
+          consensus: family.consensus_sequence, name: `${family.accession}.${family.version}`, tracks, openFiles: false,
         });
       }
     });

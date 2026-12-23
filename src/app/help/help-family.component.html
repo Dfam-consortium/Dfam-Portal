@@ -165,7 +165,7 @@
   <a href="/help/family#features">Features</a> tab.
   </p>
   <p>
-  The seed alignment loads with the page. The other tracks are searches run on request: click
+  The seed alignment and any curated coding sequences load with the page. The other tracks are searches run on request: click
   <strong>Load Additional Tracks</strong> below the browser to add them. If a family has no seed alignment
   to show, the other tracks can still be loaded.
   </p>
@@ -232,7 +232,8 @@
   <strong>Overview</strong> fits every sequence into one picture. Light areas match the consensus, darker blue
   areas differ from it, and white means that the sequence is absent. In the AluY example below, the dark vertical
   lines are CpG sites. For families with more than 10% divergence, neighboring positions are averaged so that
-  regional patterns stand out; change this with <em>Smoothing</em> in the options. In this view, click a
+  regional patterns stand out; change this with <em>Smoothing</em> in the options. The sequences are sorted by the variants they have in common, so
+  that subfamilies show up as blocks; <em>Sort</em> offers other orders. In this view, click a
   sequence for its details.
   </p>
   <p>
@@ -277,6 +278,24 @@
   </p>
   <p>
   <img class="resizing" src="assets/images/te-browser/seed-fragments.png" alt="Fragments view of the DR002183002 seed alignment">
+  </p>
+
+  <h4>Coding Sequences Track</h4>
+  <p>
+  The curated coding sequences recorded for the family, if it has any. These are annotations, unlike the matches in the
+  TE Protein Homology track, which are found by a search. The arrowheads show the direction, and thin lines join the exons
+  of a spliced sequence. More about each one is on the
+  <a href="/help/family#features">Features</a> tab.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/coding-sequences.png" alt="The four coding sequences of ATLANTYS_LC_I, two on each strand">
+  </p>
+  <p>
+  Zoom in to see the amino acids of the stored protein. Those that differ from the translated consensus are grey on a
+  pale background. Some proteins were read through a frameshift in the consensus, which is marked with a purple line:
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/coding-frameshift.png" alt="A frameshift in the coding sequence of RTE-1_DR">
   </p>
 
   <h4>Tandem Repeats Track</h4>
