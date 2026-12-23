@@ -93,8 +93,7 @@
   <p>The Features tab lists what is known about the coding potential of the
   family's consensus sequence: curated coding sequences, and computed matches
   to a database of transposable element proteins. All positions are 1-based
-  and refer to the consensus sequence (see the <a routerLink="/help/family"
-  fragment="model">Model</a> tab). If a family has neither, the tab says so.</p>
+  and refer to the consensus sequence (see the <a href="/help/family#model">Model</a> tab). If a family has neither, the tab says so.</p>
 
   <h4>Coding Sequences</h4>
   <p>For some families we provide a curated set of TE-derived proteins. Most
@@ -154,165 +153,217 @@
 
 <mat-card appearance="raised" id="tebrowser">
   <mat-card-content>
-    <h3>TE Browser</h3>
-    <!-- <div class="video-container">
-      <video controls >
-        <source src="assets/videos/FamilyVisualizationChanges.webm" type="video/webm"/>
-        Your browser does not support the video tag.
-      </video>
-    </div> -->
-    <p>
-<p>
-  The <strong>TE Browser</strong> tab now consolidates the content previously found in the separate 
-  <em>SEED</em> and <em>RELATIONSHIPS</em> tabs, and the feature map of the old <em>FEATURES</em> tab,
-  into a single interactive visualization. The coding sequences and protein matches themselves are
-  listed on the <a routerLink="/help/family" fragment="features">Features</a> tab.
-  For a quick overview of these changes, please watch the following video:
-</p>
+  <h3>TE Browser</h3>
+  <p>
+  The <strong>Browser</strong> tab draws everything known about a family against its consensus sequence,
+  which runs from left to right. It shows the seed alignment, tandem repeats, alignments of the consensus
+  to itself, and similarities to other Dfam families and to known TE proteins.
+  </p>
+  <p>
+  This tab replaces the separate <em>SEED</em> and <em>RELATIONSHIPS</em> tabs, and the feature map of the
+  old <em>FEATURES</em> tab. Coding sequences and protein matches are listed on the
+  <a href="/help/family#features">Features</a> tab.
+  </p>
+  <p>
+  The seed alignment loads with the page. The other tracks are searches run on request: click
+  <strong>Load Additional Tracks</strong> below the browser to add them. If a family has no seed alignment
+  to show, the other tracks can still be loaded.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/tracks.png" alt="The TE Browser with all of its tracks loaded for the family DR002283232">
+  </p>
 
-<p>
-  <a href="assets/videos/FamilyVisualizationChangesFixed.webm" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4em; text-decoration: underline;">
-    <mat-icon style="vertical-align: middle;">ondemand_video</mat-icon>
-    <span>Family Visualization Updates</span>
-  </a>
-</p>
-<p>
-The TE Browser is a lightweight genome browser that uses the transposable element (TE) family consensus sequence as the reference genome. It integrates multiple feature types into a single, convenient view, including protein alignments, inter-family alignments, tandem repeat annotations, and self-alignments. The browser features a fully zoomable interface that reveals increasing detail at higher magnification levels. Users can customize display settings for each track and export publication-ready images in PNG or SVG formats.
-</p>
-<p>
-The TE Browser is based on <a href="https://github.com/igvteam/igv.js">IGV.js</a> project with track extensions to support the visualization of TE datasets.  We also provide a standalone version of this visualization that may be used with user-supplied family consensus sequences and/or seed alignments.  See the <a href="https://github.com/Dfam-consortium/DfamTEBrowser">DfamTEBrowser project</a> for more details.
-</p>
-<h4>Seed Alignment Track</h4>
+  <h4>Getting Around</h4>
+  <ul>
+    <li><strong>Move:</strong> drag left or right, or use the left and right arrow keys.</li>
+    <li><strong>Zoom:</strong> double-click to zoom in, and hold <kbd>Shift</kbd> and double-click to zoom out.
+      The <strong>&minus;</strong> and <strong>+</strong> buttons and <kbd>Ctrl</kbd> with the mouse wheel also
+      work. <strong>Fit</strong> shows the whole consensus again.</li>
+    <li><strong>Go to a range:</strong> drag along the position ruler, or type a range such as
+      <code>100-250</code> in the box at the top.</li>
+    <li><strong>See details:</strong> point at a sequence or feature. Click it to keep the details open, for
+      example to copy a sequence.</li>
+    <li><strong>Crosshair:</strong> turns the lines that follow the mouse on or off.</li>
+  </ul>
+  <p>
+  Below the ruler, grey marks show the CpG sites of the consensus. Zoom in far enough and the consensus
+  sequence takes their place.
+  </p>
 
-<p>
-  <a href="assets/videos/SeedAlignmentTrack.webm" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4em; text-decoration: underline;">
-    <mat-icon style="vertical-align: middle;">ondemand_video</mat-icon>
-    <span>Seed Alignment Track Tutorial</span>
-  </a>
-</p>
+  <h4>Arranging Tracks</h4>
+  <ul>
+    <li><strong>Reorder:</strong> drag a track by the dots to the left of its name.</li>
+    <li><strong>Hide:</strong> click the &times; at the right of a track. The <strong>Tracks</strong> menu
+      brings it back.</li>
+    <li><strong>Change the height:</strong> drag the handle at the bottom of a track. A track with many rows
+      becomes a scrolling window, and the arrows button beside the &times; switches between the window and the
+      full height.</li>
+    <li><strong>Options:</strong> settings for one track, such as sorting and colours.</li>
+  </ul>
 
-<p>
-The seed alignment track is a composite visualization that displays both the coverage depth 
-and the alignment quality of transposable element (TE) sequences in the Dfam seed alignment. 
-The coverage plot (at the top) provides a quick overview of how well different regions of the 
-family are represented. The accompanying whisker plot offers additional insight into the 
-fragmentation of aligned instances and the overall quality of the alignments.
-</p>
-<p>
-  By default, <strong>mismatches and gaps</strong> are indicated using colored blocks:
-</p>
-<ul>
-  <li><code>'A'</code>: <span style="color: green;">Green</span></li>
-  <li><code>'C'</code>: <span style="color: blue;">Blue</span></li>
-  <li><code>'G'</code>: <span style="color: orange;">Orange</span></li>
-  <li><code>'T'</code>: <span style="color: red;">Red</span></li>
-  <li>Deletion: <strong>Black</strong></li>
-  <li>Insertion:<strong style="color: purple;">Purple</strong></li>
-</ul>
-<p>
-  <img src="assets/images/DR002183002-seed-1.png" width="100%">
-</p>
-<br>
-<p>
-To see all positions colored in a similar fashion, the "Show all bases" option may be selected from the configuration menu to the right of the track as shown below.  
-<img src="assets/images/DR002183002-seed-3.png" width="100%">
-</p>
-<br>
-<p>
-More detail may be shown by selecting the "Expanded" or "Full" display modes from the track menu, and zooming in on the track ( slider at the top of the browser, or double-clicking on the track ).  For example, in this zoomed-in section the instance glyph is taller allowing for the mismatch bases to be labeled, deletions to be annotated with lines, and insrtions using the "I".
-<img src="assets/images/DR002183002-seed-2.png" width="100%">
-</p>
+  <h4>Saving an Image</h4>
+  <p>
+  <strong>Save image</strong> makes a PNG or SVG file of the browser as you have arranged it: the same range,
+  track order and heights, without the hidden tracks. If a track is scrolled, tick
+  <em>Include rows scrolled out of view</em> to save all of its rows.
+  </p>
 
+  <h4>Depth and Change Track</h4>
+  <p>
+  The upper plot counts the seed alignment sequences that cover each consensus position. The lower plot shows
+  the share of them that differ from the consensus there. The colors have the same meaning in the seed alignment track:
+  </p>
+  <ul>
+    <li><span style="color: #2a78d6;">&#9632;</span> <strong>Transition:</strong> A&harr;G or C&harr;T.</li>
+    <li><span style="color: #eb6834;">&#9632;</span> <strong>Transversion:</strong> any other substitution.</li>
+    <li><span style="color: #a3afbc;">&#9632;</span> <strong>CpG change:</strong> C to T or G to A at a CpG site
+      of the consensus. Methylated CpG sites mutate much faster than other positions, so these changes are shown
+      in grey and left out of the divergence values.</li>
+  </ul>
 
-<h4>Tandem Repeats Track</h4>
-<p>
-  <a href="assets/videos/TandemRepeatTrack.webm" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4em; text-decoration: underline;">
-    <mat-icon style="vertical-align: middle;">ondemand_video</mat-icon>
-    <span>Tandem Repeats Track Tutorial</span>
-  </a>
-</p>
-<p>
-The tandem repeats track is a new Dfam feature that highlights stretches of tandemly repeated patterns within a family consensus sequence, identified using the <a href="https://github.com/TravisWheelerLab/ULTRA" target="_blank">ULTRA</a> tool. The consensus pattern of each tandem repeat unit is used as its annotation label. For example, in this family, there are two tandem repeat annotations, both representing monomer repeats. Note that the track label currently obscures the first annotation; this can be resolved by toggling off the "Track Labels" option at the top of the browser.
-</p>
-<p>
-<img src="assets/images/DR002183002-ultra-1.png" width="100%">
-</p>
-<p><strong>Note:</strong> This track will only be displayed if tandem repeat annotations are present for the family.</p>
+  <h4>Seed Alignment Track</h4>
+  <p>
+  This track shows the sequences of the seed alignment, with their number and mean divergence from the
+  consensus beside its name. It has five views. Families with more than 100 sequences open in the Overview, and smaller ones in
+  Differences.
+  </p>
 
-<h4>Self Alignments Track</h4>
-<p>
-  <a href="assets/videos/SelfAlignmentTrack.webm" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4em; text-decoration: underline;">
-    <mat-icon style="vertical-align: middle;">ondemand_video</mat-icon>
-    <span>Self Alignment Track Tutorial</span>
-  </a>
-</p>
-<p>
-This track identifies pairs of subsequences within a family consensus that are alignable (self alignments). These may correspond to tandem repeats, overlapping with the previous tandem repeat track, or to other types of repeated patterns such as Long Terminal Repeats (LTRs) or Terminally Inverted Repeats (TIRs), which are characteristic of certain transposable element classes. When matched regions are located at a distance from each other, they are connected by a dashed arc, with orientation indicated by arrow-style glyphs, as shown in the example below.
-</p>
-<p>
-<img src="assets/images/DR002183002-self-1.png" width="100%">
-</p>
-<p>
-When self-aligned pairs overlap, they are displayed with <strong>hashing</strong> to indicate the overlapping region of the alignment, as illustrated below.
-<img src="assets/images/DR003600822-self-1.png" width="100%">
-</p>
+  <p>
+  <strong>Overview</strong> fits every sequence into one picture. Light areas match the consensus, darker blue
+  areas differ from it, and white means that the sequence is absent. In the AluY example below, the dark vertical
+  lines are CpG sites. For families with more than 10% divergence, neighboring positions are averaged so that
+  regional patterns stand out; change this with <em>Smoothing</em> in the options. In this view, click a
+  sequence for its details.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/seed-overview.png" alt="Overview of the 2,000 sequences in the AluY seed alignment, below the depth and change track">
+  </p>
 
-<h4>Dfam Relationships Track</h4>
-<p>
-  <a href="assets/videos/RelationshipsTrack.webm" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4em; text-decoration: underline;">
-    <mat-icon style="vertical-align: middle;">ondemand_video</mat-icon>
-    <span>Dfam Relationships Track Tutorial</span>
-  </a>
-</p>
-<p>
-The Relationship track visualizes similarities between the current TE family and curated families (DF records) in Dfam. By default, the track displays the top-scoring, minimally overlapping subset of alignments to the family.
-</p>
+  <p>
+  <strong>Groups</strong> draws one profile for each group of similar sequences. The height of the grey area is
+  the share of the group that covers a position, and the colors show the share that differs from the consensus.
+  Sequences are grouped by the variants they have in common, which are listed above each profile:
+  <code>T89C</code> means a C where the consensus has a T at position 89. They can also be grouped by divergence
+  or by where they start. The groups are a guide to the structure within the alignment, not a subfamily
+  classification.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/seed-groups.png" alt="Groups view of the DR002183002 seed alignment, with five groups">
+  </p>
 
-<p>
-Each annotation includes the region of the current family that aligns (shown as a rectangular box). When possible, the coordinates of the aligned region in the matching family are also shown as bare numbers in the top corners of the rectangle. Additionally, the lengths (bps) of the unaligned segments in the matching family may be indicated using dashed extension arms before and after the rectangle.
-</p>
+  <p>
+  <strong>Differences</strong> gives each sequence a row and marks only what differs from the consensus.
+  Insertions are purple marks between positions, and deletions are thin lines. To color the substitutions by base instead,
+  set <em>Colour</em> to <em>Base</em> in the options.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/seed-differences.png" alt="Differences view of the DR002283232 seed alignment">
+  </p>
 
-<p>
-  <strong>Note:</strong> At lower zoom levels, some alignment details, such as coordinates and unaligned lengths, may be hidden for clarity. Simply zooming in on a specific region will reveal these details.
-</p>
-<p>
-The annotation shown in green below includes an extra number in brackets above the rectangle. This value represents the unaligned length (in base pairs) when the right-side extension arm cannot be drawn, such as at the right edge of the reference sequence or at higher zoom levels.
-</p>
-<p>
-  <img src="assets/images/DR002183002-rel-1.png" width="100%" alt="Relationship track example - overview">
-</p>
-<p>
-At higher zoom levels, mismatch and gap details are displayed within each annotation, as shown in the example below.
-</p>
-<p>
-  <img src="assets/images/DR002183002-rel-2.png" width="100%" alt="Relationship track example - zoomed in">
-</p>
-<p>
-To view all alignments to Dfam curated families, select "Show All" from the track configuration menu.
-</p>
+  <p>
+  <strong>Residues</strong> shows the bases themselves, zooming in if needed. Right-click a position to sort
+  the sequences by the base they have there. To see inserted bases, choose one of the <em>Insertion columns</em>
+  settings from the menu at the top of the browser.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/seed-residues.png" alt="Residues view of part of the AluY seed alignment">
+  </p>
 
+  <p>
+  <strong>Fragments</strong> shows how complete the copies are. Each square is placed by where copies start
+  (left to right) and end (bottom to top), and darker squares hold more copies. Full-length copies are at the
+  top left. In the example below, many copies end near position 380, and most of those start either at the beginning
+  of the consensus or near position 210.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/seed-fragments.png" alt="Fragments view of the DR002183002 seed alignment">
+  </p>
 
+  <h4>Tandem Repeats Track</h4>
+  <p>
+  Stretches of the consensus made of a pattern repeated in tandem, found with
+  <a href="https://github.com/TravisWheelerLab/ULTRA" target="_blank">ULTRA</a>. Each is labeled with its
+  repeated pattern. The SVA_F example below has a <code>CCCTCT</code> repeat at its start, two longer repeats in
+  the middle and a poly-A tail.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/tandem-repeats.png" alt="Tandem repeats in the SVA_F consensus">
+  </p>
 
-<h4>TE Protein Homology Track</h4>
-<p>
-  <a href="assets/videos/ProteinTrack.webm" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4em; text-decoration: underline;">
-    <mat-icon style="vertical-align: middle;">ondemand_video</mat-icon>
-    <span>TE Protein Homology Track Tutorial</span>
-  </a>
-</p>
-<p>
-This track displays high-scoring BLASTx alignments to a curated set of known transposable element (TE)-derived proteins.  In the default view, alignments are shown as oriented features, each colored using a rotating palette based on the feature label.
-</p>
-<p>
-  <img src="assets/images/DR002548210-prot-1.png" width="100%">
-</p>
-<p>
-At higher zoom levels, this track reveals amino acid alignment details, using shades of purple to indicate exact matches and orange to highlight mismatches, as shown below. Additionally, clicking on an individual feature opens a popup displaying the alignment range for that feature.
-</p>
-<p>
-  <img src="assets/images/DR002548210-prot-2.png" width="100%">
-</p>
+  <h4>Self Alignments Track</h4>
+  <p>
+  Parts of the consensus that align to other parts of it, such as long terminal repeats (LTRs), terminal
+  inverted repeats (TIRs) and tandem repeats.
+  </p>
+  <p>
+  The <strong>Cartoon</strong> view summarizes the alignments as structures. Matching copies are drawn as arrows
+  pointing in their direction, joined by a dashed line: green for forward and purple for reverse complement. This
+  family has terminal inverted repeats:
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/self-inverted.png" alt="Terminal inverted repeats of DR002283232 in the cartoon view">
+  </p>
+  <p>
+  A tandem repeat is drawn as a row of arrows, one for each unit. The unit length and number of units are
+  estimates, and may differ from the pattern that ULTRA reports for the same region. This is SVA_F:
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/self-tandem.png" alt="The tandem repeat of SVA_F in the cartoon view">
+  </p>
+  <p>
+  The <strong>Dot plot</strong> view draws the alignments themselves, with the consensus along both axes. The grey
+  diagonal is the consensus matched to itself. Lines parallel to it are forward repeats, and lines sloping the
+  other way are inverted repeats. The same SVA_F repeat gives a set of parallel lines:
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/self-dotplot.png" alt="The tandem repeat of SVA_F in the dot plot view">
+  </p>
 
+  <h4>Dfam Relationships Track</h4>
+  <p>
+  Similarities between this family and curated families (DF records) in Dfam. Each box is the part of the consensus
+  that aligns to the other family, and the arrowheads inside it show the direction. The numbers on either side are the
+  lengths, in bp, of the other family that lie beyond the alignment. Where there is no room for a number beside the
+  box, it appears in the label with an arrow.
+  </p>
+  <p>
+  Boxes are colored by repeat class:
+  <span style="color: #2a78d6;">&#9632;</span> DNA,
+  <span style="color: #eb6834;">&#9632;</span> LTR,
+  <span style="color: #1b9e77;">&#9632;</span> LINE,
+  <span style="color: #c98a00;">&#9632;</span> SINE,
+  <span style="color: #c2558f;">&#9632;</span> RC,
+  <span style="color: #6a4ce2;">&#9632;</span> Satellite and
+  <span style="color: #7b8794;">&#9632;</span> anything else.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/relationships.png" alt="Families similar to DR002283232">
+  </p>
+  <p>
+  At first only the top hits are shown, leaving out those mostly covered by a better one. To see them all, set
+  <em>Show</em> to <em>All hits</em> in the options. Zoom in to see where the sequences differ: letters are bases
+  of the other family that differ from the consensus, thin lines are gaps, and purple marks are insertions.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/relationships-zoomed.png" alt="Part of the alignment of Mariner-11_AEc to DR002283232">
+  </p>
+
+  <h4>TE Protein Homology Track</h4>
+  <p>
+  BLASTx alignments of the consensus to a curated set of proteins from transposable elements, colored by repeat
+  class. Zoom in to see the aligned amino acids. Those that match the translated consensus are white on the class
+  color, and those that differ are grey on a pale background.
+  </p>
+  <p>
+  <img class="resizing" src="assets/images/te-browser/protein-zoomed.png" alt="Part of the protein alignments of DR002283232, showing amino acids">
+  </p>
+
+  <h4>Using It With Your Own Data</h4>
+  <p>
+  The TE Browser is a separate open source project that can also open your own seed alignments, in Stockholm or aligned FASTA
+  format. See the <a href="https://github.com/Dfam-consortium/te-browser" target="_blank">te-browser project</a>
+  on GitHub.
+  </p>
   </mat-card-content>
 </mat-card>
 
