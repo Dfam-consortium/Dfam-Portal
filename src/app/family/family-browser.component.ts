@@ -1,6 +1,6 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { createBrowser, dfamTracks, TEBrowser } from '../../vendor/te-browser/te-browser';
+import { createBrowser, dfamTracks, TEBrowser } from 'te-browser/core';
 import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
 import { FamilyDataService } from './family-data-service';
 
