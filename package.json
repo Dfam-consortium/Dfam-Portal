@@ -31,7 +31,6 @@
     "css-fx-layout": "^3.0.4",
     "custom-event-polyfill": "^1.0.7",
     "d3": "^5.16.0",
-    "dfam_igv.js": "git+https://github.com/Dfam-consortium/dfam_igv.js#1.2.0",
     "file-saver": "^2.0.5",
     "http-proxy": "^1.18.1",
     "http-proxy-middleware": "^3.0.5",
@@ -39,6 +38,7 @@
     "ngx-mat-select-search": "^8.0.6",
     "raphael": "^2.3.0",
     "rxjs": "7.8.1",
+    "te-browser": "git+https://github.com/Dfam-consortium/te-browser.git#v0.1.0",
     "tslib": "^2.3.1",
     "zone.js": "~0.15.1"
   },
