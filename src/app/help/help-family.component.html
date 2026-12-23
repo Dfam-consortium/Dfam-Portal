@@ -224,7 +224,7 @@
   <h4>Seed Alignment Track</h4>
   <p>
   This track shows the sequences of the seed alignment, with their number and mean divergence from the
-  consensus beside its name. It has five views. Families with more than 100 sequences open in the Overview, and smaller ones in
+  consensus beside its name. It has four views. Families with more than 100 sequences open in the Overview, and smaller ones in
   Differences.
   </p>
 
@@ -232,8 +232,7 @@
   <strong>Overview</strong> fits every sequence into one picture. Light areas match the consensus, darker blue
   areas differ from it, and white means that the sequence is absent. In the AluY example below, the dark vertical
   lines are CpG sites. For families with more than 10% divergence, neighboring positions are averaged so that
-  regional patterns stand out; change this with <em>Smoothing</em> in the options. The sequences are sorted by the variants they have in common, so
-  that subfamilies show up as blocks; <em>Sort</em> offers other orders. In this view, click a
+  regional patterns stand out; change this with <em>Smoothing</em> in the options. In this view, click a
   sequence for its details.
   </p>
   <p>
@@ -241,15 +240,15 @@
   </p>
 
   <p>
-  <strong>Groups</strong> draws one profile for each group of similar sequences. The height of the grey area is
-  the share of the group that covers a position, and the colors show the share that differs from the consensus.
-  Sequences are grouped by the variants they have in common, which are listed above each profile:
-  <code>T89C</code> means a C where the consensus has a T at position 89. They can also be grouped by divergence
-  or by where they start. The groups are a guide to the structure within the alignment, not a subfamily
-  classification. If all of the sequences fall in one group, a message says so instead.
+  To look for structure in the alignment, choose a <em>Group</em> in the options of the Overview. Sequences can be grouped by
+  the variants they have in common, by divergence, or by where they start. Variants are listed above each group:
+  <code>T89C</code> means a C where the consensus has a T at position 89. Tick <em>Depth and change</em> to add a plot
+  for each group: the height of the grey area is the share of the group that covers a position, and the colors show the
+  share that differs from the consensus. You can then untick <em>Sequences</em> to compare just the plots. The groups are
+  a guide to the structure within the alignment, not a subfamily classification.
   </p>
   <p>
-  <img class="resizing" src="assets/images/te-browser/seed-groups.png" alt="Groups view of the DR002183002 seed alignment, with five groups">
+  <img class="resizing" src="assets/images/te-browser/seed-groups.png" alt="Overview of the DR002183002 seed alignment, grouped by linked variants, with depth and change">
   </p>
 
   <p>
