@@ -143,8 +143,8 @@
         <ng-container matColumnDef="classification">
           <th mat-header-cell *matHeaderCellDef>Classification</th>
           <td mat-cell *matCellDef="let family">
-            <a routerLink="/classification/tree"
-              [fragment]="family.classification"
+            <a routerLink="/classification"
+              [fragment]="family.classification_id"
               [matTooltip]="family.classification_tooltip">
               {{family.classification_display}}
             </a>

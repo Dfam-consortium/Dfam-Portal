@@ -29,55 +29,105 @@ button {
   min-width: unset;
 }
 
-/* TEMPORARY ANNOUNCEMENT BANNER — remove with banner HTML when done */
-.announcement-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  background: #fff8e1;
-  border: 2px solid #f9a825;
-  border-left: 6px solid #f9a825;
-  border-radius: 4px;
-  padding: 16px 20px;
-  margin-bottom: 24px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+/* DFAM 5.1 RELEASE BANNER */
+.release-banner {
+  background: linear-gradient(135deg, #43610d 0%, #607d1b 55%, #88a146 100%);
+  color: #fff;
+  border-radius: 8px;
+  padding: 24px 28px 20px 28px;
+  margin: 8px 0 28px 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 
-  .announcement-label {
+  .release-kicker {
+    display: inline-block;
     background: #f9a825;
     color: #fff;
     font-weight: 700;
     font-size: 0.75em;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 3px;
-    white-space: nowrap;
-    margin-top: 2px;
   }
-
-  .announcement-body {
-    flex: 1;
-
-    p {
-      margin: 0 0 8px 0;
-      font-size: 0.95em;
-      color: #333;
-      line-height: 1.5;
-    }
+  .release-title {
+    font-size: 2em;
+    font-weight: 400;
+    margin: 10px 0 8px 0;
+    line-height: 1.2;
   }
+  .release-lede {
+    font-size: 1.05em;
+    margin: 0 0 18px 0;
+    max-width: 720px;
+    line-height: 1.5;
+  }
+}
 
-  .announcement-link {
-    font-weight: 600;
-    font-size: 0.95em;
-    color: #e65100;
+.release-tiles {
+  display: grid;
+  // four across, two by two on narrow screens
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+
+  .release-tile {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: #fff;
     text-decoration: none;
+    transition: background 0.15s;
 
     &:hover {
-      text-decoration: underline;
+      background: rgba(255, 255, 255, 0.22);
+    }
+  }
+  .num {
+    font-size: 1.9em;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .label {
+    font-weight: 600;
+  }
+  .sub {
+    font-size: 0.82em;
+    opacity: 0.85;
+    margin-top: 3px;
+  }
+}
+
+.release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  .release-primary {
+    background: #fff;
+    color: #43610d;
+    font-weight: 700;
+    line-height: 36px;
+  }
+  .release-secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
+    line-height: 36px;
+  }
+  .release-links {
+    margin-left: 6px;
+    font-size: 0.92em;
+
+    a {
+      color: #fff;
+      font-weight: 600;
     }
   }
 }
-/* END TEMPORARY ANNOUNCEMENT BANNER */
+/* END DFAM 5.1 RELEASE BANNER */
 
 .blog-article-title {
   font-size: 1em;
@@ -86,4 +136,10 @@ button {
 .blog-article-date {
   font-size: .9em;
   color: #777;
+}
+
+@media (max-width: 900px) {
+  .release-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

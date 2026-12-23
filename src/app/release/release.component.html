@@ -1,0 +1,20 @@
+<div class="release-notes-page">
+  <div class="relnotes-header">
+    <div class="kicker">Release notes</div>
+    <h1>Dfam {{ version }}</h1>
+    @if (!missing) {
+      <div class="relnotes-links">
+        <a [href]="textUrl()" target="_blank">Plain text version</a> &middot;
+        <a href="/releases/current">Download</a> &middot;
+        <a routerLink="/announcement">The merger announcement</a>
+      </div>
+    }
+  </div>
+  @if (missing) {
+    <p>There are no release notes for Dfam {{ version }} here.</p>
+  } @else if (notes === null) {
+    <mat-spinner diameter="40"></mat-spinner>
+  } @else {
+    <div class="relnotes" [innerHTML]="notes"></div>
+  }
+</div>

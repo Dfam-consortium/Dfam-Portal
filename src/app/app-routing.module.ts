@@ -13,9 +13,9 @@ import { SearchComponent } from './search/search.component';
 import { SearchSequenceComponent } from './search/search-sequence.component';
 import { SearchSequenceResultsComponent } from './search/search-sequence-results.component';
 import { SearchAnnotationsComponent } from './search/search-annotations.component';
-import { ClassificationComponent } from './classification/classification.component';
 import { ClassificationLayoutComponent } from './classification/classification-layout.component';
 import { DnaTerminiComponent } from './classification/dna-termini.component';
+import { ClassificationExplorerComponent } from './classification/classification-explorer.component';
 import { PublicationsComponent } from './publications/publications.component';
 import { RepbaseLandingComponent } from './repbase/repbase-landing.component';
 import { RepbaseReleasesComponent } from './repbase/repbase-releases.component';
@@ -29,6 +29,7 @@ import { HelpToolsComponent } from './help/help-tools.component';
 import { HelpApiComponent } from './help/help-api.component';
 import { AboutComponent } from './about/about.component';
 import { AnnouncementComponent } from './announcement/announcement.component';
+import { ReleaseComponent } from './release/release.component';
 import { LoginComponent } from './login/login.component';
 import { VerifyComponent } from './login/verify.component';
 import { PublicLayoutComponent } from './shared';
@@ -53,8 +54,10 @@ export const PUBLIC_ROUTES: Routes = [
     { path: 'download', component: FamilyDownloadComponent },
   ]},
   { path: 'classification', component: ClassificationLayoutComponent, children: [
-    { path: '', redirectTo: 'tree', pathMatch: 'full' },
-    { path: 'tree', component: ClassificationComponent },
+    { path: '', redirectTo: 'explorer', pathMatch: 'full' },
+    // the old tree's address (bookmarks)
+    { path: 'tree', redirectTo: 'explorer' },
+    { path: 'explorer', component: ClassificationExplorerComponent },
     { path: 'dna-termini', component: DnaTerminiComponent },
   ]},
   { path: 'publications', component: PublicationsComponent},
@@ -72,6 +75,7 @@ export const PUBLIC_ROUTES: Routes = [
   ] },
   { path: 'about', component: AboutComponent},
   { path: 'announcement', component: AnnouncementComponent },
+  { path: 'release/:version', component: ReleaseComponent },
 
   // TODO: Set up a more useful 'not found' page
   { path: '**', redirectTo: 'home', pathMatch: 'full' },

@@ -1,19 +1,46 @@
 <div data-layout="row" data-flex-gt-sm="50" offset-gt-sm="25">
   <div>
 
-    <!-- TEMPORARY ANNOUNCEMENT BANNER — remove after announcement period -->
-    <div class="announcement-banner">
-      <span class="announcement-label">Announcement</span>
-      <div class="announcement-body">
-        <p>
-          We are excited to share an important development for the transposable element research community: Repbase and Dfam are coming together under a unified open framework. GIRI is transitioning the full Repbase collection to an open-access license and joining the Dfam team to help create a comprehensive, community-driven resource for TE research.
-        </p>
-        <a routerLink="/announcement" class="announcement-link">Read the full announcement &rsaquo;</a>
-        <br>
-          <a routerLink="/repbase" class="announcement-link">Repbase archive mirror &rsaquo;</a>
-        </div>
+    <!-- DFAM 5.1 RELEASE BANNER: shrink to a one-line "what's new" strip after the launch period -->
+    <div class="release-banner">
+      <div class="release-kicker">New release</div>
+      <h2 class="release-title">Repbase and Dfam, together</h2>
+      <p class="release-lede">
+        The first release of the merged resource: the curated Repbase families are now part of Dfam,
+        with seed alignments, HMMs and one shared classification, all under CC0.
+      </p>
+      <div class="release-tiles">
+        <a class="release-tile" routerLink="/release/5.1">
+          <span class="num">{{ rel.curated | number }}</span>
+          <span class="label">curated families</span>
+          <span class="sub">&times;{{ rel.curated / rel.curated_prev | number:'1.1-1' }} since Dfam 4.0</span>
+        </a>
+        <a class="release-tile" routerLink="/release/5.1">
+          <span class="num">{{ rel.repbase_added | number }}</span>
+          <span class="label">new from Repbase</span>
+          <span class="sub">each with a seed alignment and HMM</span>
+        </a>
+        <a class="release-tile" routerLink="/release/5.1">
+          <span class="num">{{ rel.curated_taxa | number }}</span>
+          <span class="label">taxa with curated families</span>
+          <span class="sub">from plants and fungi to insects and fishes</span>
+        </a>
+        <a class="release-tile" routerLink="/release/5.1">
+          <span class="num">{{ rel.genomes }}</span>
+          <span class="label">reference genomes</span>
+          <span class="sub">human T2T included</span>
+        </a>
       </div>
-      <!-- END TEMPORARY ANNOUNCEMENT BANNER -->
+      <div class="release-actions">
+        <a mat-raised-button class="release-primary" routerLink="/release/5.1">What's new in 5.1 &rsaquo;</a>
+        <a mat-stroked-button class="release-secondary" href="/releases/current">Download 5.1</a>
+        <span class="release-links">
+          <a routerLink="/announcement">The merger announcement</a> &middot;
+          <a routerLink="/repbase">Repbase archive</a>
+        </span>
+      </div>
+    </div>
+    <!-- END DFAM 5.1 RELEASE BANNER -->
 
       <h2>Dfam{{releaseData ? releaseData : ""}}</h2>
       <div>

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 
 import { SearchSequenceComponent } from '../search/search-sequence.component';
 import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
+import { RELEASE_5_1 } from '../release/release-5.1-data';
 
 @Component({
     templateUrl: './home.component.html',
@@ -17,6 +18,8 @@ export class HomeComponent implements OnInit {
   ) {}
 
   showMore1 = false;
+  // Dfam 5.1 release banner numbers
+  rel = RELEASE_5_1;
   dfamBlogArticles = [];
 
   releaseData: string;

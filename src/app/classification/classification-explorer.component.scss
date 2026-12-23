@@ -1,0 +1,16 @@
+.explorer-tab {
+  margin-top: 8px;
+}
+
+.ontology-points li {
+  margin-bottom: 4px;
+}
+
+.explorer-frame {
+  display: block;
+  width: 100%;
+  // until the explorer loads; then sized to its content (see the component)
+  height: 1100px;
+  border: 1px solid #d5debe;
+  border-radius: 6px;
+}

@@ -25,6 +25,7 @@ import { HomeComponent } from './home/home.component';
 import { BrowseComponent } from './browse/browse.component';
 import { AboutComponent } from './about/about.component';
 import { AnnouncementComponent } from './announcement/announcement.component';
+import { ReleaseComponent } from './release/release.component';
 import { PublicFooterComponent,
          PublicHeaderComponent, PublicLayoutComponent,
          SeqViewComponent } from './shared';
@@ -49,9 +50,8 @@ import { HelpIconComponent } from './shared/help-icon/help-icon.component';
 import { FamilyAnnotationsKaryotypeComponent } from './family/family-annotations-karyotype.component';
 import { SearchResultsHitsComponent } from './search/search-results-hits.component';
 import { ClassificationLayoutComponent } from './classification/classification-layout.component';
-import { ClassificationComponent } from './classification/classification.component';
-import { ClassificationTreeComponent } from './classification/classification-tree.component';
 import { DnaTerminiComponent } from './classification/dna-termini.component';
+import { ClassificationExplorerComponent } from './classification/classification-explorer.component';
 import { SearchAnnotationsComponent } from './search/search-annotations.component';
 import { SearchSequenceResultsComponent } from './search/search-sequence-results.component';
 import { HelpComponent } from './help/help.component';
@@ -94,6 +94,7 @@ const globalRippleConfig: RippleGlobalOptions = {
         BrowseComponent,
         AboutComponent,
         AnnouncementComponent,
+        ReleaseComponent,
         PublicFooterComponent,
         PublicLayoutComponent,
         SeqViewComponent,
@@ -118,8 +119,6 @@ const globalRippleConfig: RippleGlobalOptions = {
         HelpIconComponent,
         FamilyAnnotationsKaryotypeComponent,
         SearchResultsHitsComponent,
-        ClassificationComponent,
-        ClassificationTreeComponent,
         SearchAnnotationsComponent,
         SearchSequenceResultsComponent,
         HelpComponent,
@@ -133,6 +132,7 @@ const globalRippleConfig: RippleGlobalOptions = {
         AssemblyPickerComponent,
         VerifyComponent,
         DnaTerminiComponent,
+        ClassificationExplorerComponent,
         ClassificationLayoutComponent,
         PublicationsComponent,
         RepbaseLandingComponent,

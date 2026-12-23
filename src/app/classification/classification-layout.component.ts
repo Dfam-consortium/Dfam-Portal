@@ -9,7 +9,7 @@ import { Component, OnInit } from '@angular/core';
 export class ClassificationLayoutComponent implements OnInit {
 
   navLinks = [
-    { path: './tree', label: 'CLASSIFICATION' },
+    { path: './explorer', label: 'CLASSIFICATION' },
     { path: './dna-termini', label: 'DNA TRANSPOSON TERMINI' },
   ];
 

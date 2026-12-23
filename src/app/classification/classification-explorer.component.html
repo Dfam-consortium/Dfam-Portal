@@ -1,0 +1,38 @@
+<div class="explorer-tab">
+  <h3>The Dfam Classification Ontology</h3>
+  <p>
+    Dfam and Repbase each classified repeat families in their own way, and merging the two
+    databases meant reconciling them. The result is the Dfam classification ontology, a single
+    classification for all Dfam families, the former Repbase families included. Dfam 5.1 uses
+    release 2.0.0, the reconciled Repbase and Dfam classification; release 1.0.0 was the Dfam 4.0
+    classification. The ontology builds on established systems and on phylogenies of reverse
+    transcriptases and transposases, with names chosen to be descriptive while honoring the
+    widely used acronyms for well-defined classes.
+  </p>
+  <ul class="ontology-points">
+    <li>
+      Every class has a permanent identifier (LINE, for example, is DFC:0000114) that stays with it
+      when it is renamed or moved and is never reused; a retired class points to its successor.
+      Class names need not be unique: the path from the root (for example
+      Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE) names a class
+      uniquely, and RepeatMasker reports its type/subtype.
+    </li>
+    <li>
+      Classes are mapped to the Wicker, Curcio-Derbyshire and Piegu classification systems, with
+      synonyms such as Wicker's three-letter codes.
+    </li>
+    <li>
+      The ontology is versioned separately from Dfam, and changes are proposed and reviewed in the open.
+    </li>
+  </ul>
+  <p>
+    The interactive explorer below provides an easy way to explore and query the classification
+    hierarchy. Selecting a class shows its details and moves into it, and the search field finds a
+    class by name, RepeatMasker type/subtype, DFC ID or synonym. Pick a release under Version, and
+    one under Compare with to see what changed between them.
+  </p>
+  @if (frameSrc) {
+  <iframe #frame class="explorer-frame" [src]="frameSrc" (load)="onLoad()" scrolling="no"
+          title="Dfam classification explorer"></iframe>
+  }
+</div>
