@@ -402,6 +402,14 @@ docs/release-notes/dfam-5.1-sources.md.]]
 
   Dfam API and website
 
+    - The Browser tab of each family page has a new TE Browser. It is now our
+      own open source viewer, te-browser
+      (https://github.com/Dfam-consortium/te-browser), in place of the one
+      introduced with Dfam 4.0. The seed alignment can be shown in five views,
+      from an overview of every sequence to the individual bases, and tracks
+      can be reordered, hidden, resized and saved as PNG or SVG images. The
+      same viewer can open your own seed alignments, in Stockholm or aligned
+      FASTA format.
     - HMM logos are generated on request from the family's model.
 
     [[Add user-facing items from Dfam-API CHANGELOG as needed.]]
@@ -467,13 +475,12 @@ docs/release-notes/dfam-5.1-sources.md.]]
     the visualization of transposable element (TE) family data through the 
     introduction of the Dfam TE Browser.  The TE Browser is a genome-browser-like 
     interface that integrates seed alignments, protein features, and family 
-    relationship data previously presented through separate visualizations. Built 
-    using the IGV.js visualization framework and inspired in part by the UCSC 
-    Repeat Browser, the TE browser supports dynamic zooming, scale-aware rendering, 
-    and publication-quality image export. The release also expands relationship 
-    visualizations to all Dfam families and introduces new tandem repeat and 
-    self-alignment tracks, while the standalone DfamTEBrowser project now allows 
-    researchers to generate similar visualizations for custom TE libraries locally.
+    relationship data previously presented through separate visualizations. 
+    Inspired in part by the UCSC Repeat Browser, it supports dynamic zooming, 
+    scale-aware rendering, and publication-quality image export. The release also 
+    expands relationship visualizations to all Dfam families and introduces new 
+    tandem repeat and self-alignment tracks. (Dfam 5.1 replaces this first version 
+    with a new viewer; see section 5a.)
 
 
 6. DESCRIPTION OF RELEASE FILES
