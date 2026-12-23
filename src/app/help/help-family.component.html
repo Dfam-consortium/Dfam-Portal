@@ -321,11 +321,20 @@
 
   <h4>Dfam Relationships Track</h4>
   <p>
-  Similarities between this family and curated families (DF records) in Dfam. Each box is the part of the consensus
-  that aligns to the other family, and the arrowheads inside it show the direction. The numbers on either side are the
-  lengths, in bp, of the other family that lie beyond the alignment. Where there is no room for a number beside the
-  box, it appears in the label with an arrow.
+  Similarities between this family and curated families (DF records) in Dfam. Each box is a part of the consensus
+  that aligns to the other family, and the arrowheads inside it show the direction. All the pieces of one family are kept
+  together, with a grey band behind them if there are several.
   </p>
+  <ul>
+    <li><strong>Numbers above a box:</strong> the positions of its edges in the other family.</li>
+    <li><strong>Dashed lines at the ends:</strong> the rest of the other family, which does not align there. A line
+      ending in a bar is drawn to scale. A longer one ends in an arrow and gives the length in bp. At the ends of the
+      consensus, where there is no room for the line, the length is beside the name.</li>
+    <li><strong>Joined boxes:</strong> pieces separated by a simple insertion or deletion, or by a stretch of about the
+      same length in both sequences. A dashed line between them stands for bases of the other family, with a number if it
+      is not to scale. A peak means that the consensus has extra sequence there. Other pieces of the same family are left
+      separate, because how they are related is not certain.</li>
+  </ul>
   <p>
   Boxes are colored by repeat class:
   <span style="color: #2a78d6;">&#9632;</span> DNA,
@@ -340,8 +349,8 @@
   <img class="resizing" src="assets/images/te-browser/relationships.png" alt="Families similar to DR002283232">
   </p>
   <p>
-  At first only the top hits are shown, leaving out those mostly covered by a better one. To see them all, set
-  <em>Show</em> to <em>All hits</em> in the options. Zoom in to see where the sequences differ: letters are bases
+  At first only the top hits are shown: the families that have a piece not mostly covered by a better hit, with all of
+  their pieces. To see every family, set <em>Show</em> to <em>All hits</em> in the options. Zoom in to see where the sequences differ: letters are bases
   of the other family that differ from the consensus, thin lines are gaps, and purple marks are insertions.
   </p>
   <p>
