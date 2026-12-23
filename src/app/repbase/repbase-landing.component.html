@@ -27,6 +27,51 @@
     </a>
   </div>
 
+  <mat-divider></mat-divider>
+
+  <div class="rm-edition-section">
+    <h3>Repbase RepeatMasker Edition</h3>
+    <p>
+      The Repbase RepeatMasker Edition, a version of Repbase re-curated for RepeatMasker, ended
+      with its October 26, 2018 release and will not be updated. RepeatMasker now gets the Repbase
+      families from Dfam itself: from Dfam 5.1 onward they will be part of the standard FamDB download,
+      with no separate Repbase library or merge script.
+    </p>
+    <mat-expansion-panel class="rm-edition-more">
+      <mat-expansion-panel-header>
+        <mat-panel-title>More about the RepeatMasker Edition</mat-panel-title>
+      </mat-expansion-panel-header>
+        <p>
+          From the early 2000s until 2018, the RepeatMasker team maintained a companion version of
+          Repbase, the Repbase RepeatMasker Edition. It was not a straight copy of Repbase: we
+          re-curated each release for RepeatMasker, giving entries standard taxonomy and repeat
+          classification labels, splitting some elements into parts so RepeatMasker could annotate
+          them more precisely (for example, separating the LTR from the internal region of
+          retrotransposons, and breaking long LINEs into segments), and adding search settings that
+          control when, and against which competing sequences, each family is searched. Our access
+          to Repbase ended in 2018, and this curation stopped with it. The final edition, dated
+          October 26, 2018, is the one still listed in the Repbase archives.
+        </p>
+        <p>
+          We will not be updating that edition, because it no longer fits how RepeatMasker obtains
+          its library data. Since 2019, RepeatMasker has used Dfam as its main TE sequence database,
+          distributed in the FamDB format. Using the 2018 edition with a modern RepeatMasker means
+          converting it and merging it into FamDB with a separate script (addRepBase.pl), a fragile
+          workaround we have kept working only for backward compatibility. Reviving the edition would
+          also mean redoing years of hand curation for a format we are phasing out.
+        </p>
+        <p>
+          The good news is that Repbase has merged with Dfam, and the Repbase families now live in
+          Dfam directly. Dfam 5.1 includes the Repbase 31.11 families, classified and organized by
+          species the same way as the rest of Dfam; the families that overlap ones already in Dfam
+          are being reconciled by curators over the coming releases. They are part of the standard
+          FamDB download, so RepeatMasker users get them automatically, with no separate Repbase
+          download, license step or merge script. The 2018 edition keeps working with current
+          RepeatMasker releases, but it will not receive updates.
+        </p>
+    </mat-expansion-panel>
+  </div>
+
   @if (extras.length > 0) {
     <mat-divider></mat-divider>
   }
