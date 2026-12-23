@@ -76,6 +76,7 @@ import { AltchaComponent } from './altcha/altcha.component';
     MatIconModule,
     MatInputModule,
     MatPaginatorModule,
+    MatProgressSpinnerModule,
     MatSelectModule,
     MatSortModule,
     MatTableModule,

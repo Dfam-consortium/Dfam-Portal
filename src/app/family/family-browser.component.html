@@ -8,17 +8,19 @@
       <a href="/help/family#tebrowser">TE Browser section</a> of the help documentation.</li>
     </ul>
     <dfam-altcha (notify)="onChildNotify($event)"></dfam-altcha>
-    <div #browserDiv></div>
-    <dfam-loader [loading]="loading"></dfam-loader>
-    @if (!allTracks) {
-      <a mat-button color="primary"
-        (click)="getAllTracks()"
-        style="display: flex;
-            justify-content: center;
-            align-items: center;
-            width: max-content;
-            margin: 2% auto;
-            text-align: center;"
-      >Load Additional Tracks</a>
+    @if (view.viewer) {
+      <div class="additional-tracks" aria-live="polite">
+        @if (view.searching) {
+          <mat-spinner [diameter]="24"></mat-spinner>
+          <span>Generating data for additional tracks: tandem repeats, self alignments, Dfam relationships and protein homology. This can take a few minutes for long families.</span>
+        } @else if (view.searchResult) {
+          <span>{{ view.searchResult }}</span>
+        } @else {
+          <button mat-raised-button type="button" color="primary" [disabled]="!payload" (click)="view.addSearchTracks(payload)">Load Additional Tracks</button>
+          <span>Tandem repeats, self alignments, Dfam relationships and protein homology</span>
+        }
+      </div>
     }
+    <div #browserDiv></div>
+    <dfam-loader [loading]="view.loading" [diameter]="40"></dfam-loader>
   </div>

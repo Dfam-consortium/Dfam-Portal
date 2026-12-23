@@ -1,7 +1,6 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, NgZone, ViewChild } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
-import { createBrowser, dfamTracks, TEBrowser } from 'te-browser/core';
+import { Component, OnInit, AfterViewInit, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
+import { FamilyBrowserView } from './family-browser-view';
 import { FamilyDataService } from './family-data-service';
 
 @Component({
@@ -10,7 +9,7 @@ import { FamilyDataService } from './family-data-service';
     styleUrl: './family-browser.component.scss',
     standalone: false
 })
-export class FamilyBrowserComponent implements OnInit, AfterViewInit, OnDestroy {
+export class FamilyBrowserComponent implements OnInit, AfterViewInit {
 
   help = {
       tebrowser: 'A comprehensive view of annotations relative to the family consensus',
@@ -19,12 +18,9 @@ export class FamilyBrowserComponent implements OnInit, AfterViewInit, OnDestroy 
 
   @ViewChild('browserDiv')
   private browserDiv: ElementRef<HTMLElement>;
-  loading = true;
-  viewer: TEBrowser;
-  accession: string;
-  allTracks = false;
+  view: FamilyBrowserView;
   payload: string;
-  private destroyed = false;
+  private isNew = false;
 
   constructor(
     private dfamapi: DfamAPIService,
@@ -33,77 +29,19 @@ export class FamilyBrowserComponent implements OnInit, AfterViewInit, OnDestroy 
   ) { }
 
   ngOnInit() {
-    this.accession = this.familyDataService.getFamily()?.accession;
-  }
-
-  async ngAfterViewInit() {
-    try {
-      const viewer = await this.buildBrowser();
-      if (this.destroyed) {
-        viewer.destroy();
-      } else {
-        this.viewer = viewer;
-      }
-    } finally {
-      this.loading = false;
+    // Kept from the last time this tab was open, if it was
+    this.view = this.familyDataService.browserView;
+    if (!this.view) {
+      this.isNew = true;
+      this.view = new FamilyBrowserView(this.familyDataService.getFamily(), this.dfamapi, this.zone);
+      this.familyDataService.browserView = this.view;
     }
   }
 
-  // Outside Angular's zone: the viewer's mouse and drawing events need no change detection
-  private buildBrowser(): Promise<TEBrowser> {
-    const container = this.browserDiv.nativeElement;
-    const url = `/api/families/${this.accession}/seed?format=stockholm`;
-    const family = this.familyDataService.getFamily();
-    // Part of the family's record, so shown at once; the other tracks are searches
-    const tracks = dfamTracks({ codingSequences: family?.coding_seqs });
-    return this.zone.runOutsideAngular(async () => {
-      try {
-        return await createBrowser(container, { alignment: { url, format: 'stockholm' }, tracks, openFiles: false });
-      } catch (error) {
-        if (!family?.consensus_sequence) {
-          throw error;
-        }
-        // No usable seed alignment: the other tracks need only the consensus
-        console.warn('Seed alignment not shown:', error);
-        container.replaceChildren();
-        return createBrowser(container, {
-          consensus: family.consensus_sequence, name: `${family.accession}.${family.version}`, tracks, openFiles: false,
-        });
-      }
-    });
-  }
-
-  ngOnDestroy() {
-    this.destroyed = true;
-    this.viewer?.destroy();
-  }
-
-  async getAllTracks() {
-    if (this.allTracks || this.loading || !this.viewer) {
-      return;
-    }
-    if (!this.payload) {
-      console.log('No Altcha Payload');
-      return;
-    }
-    this.loading = true;
-    try {
-      // One at a time: each is a search run on the server
-      const tandemRepeats = await firstValueFrom(this.dfamapi.getULTRAData(this.accession, this.payload));
-      const selfAlignments = await firstValueFrom(this.dfamapi.getSelfAlignData(this.accession, this.payload));
-      const relationships = await firstValueFrom(this.dfamapi.getHomologyData(this.accession, this.payload));
-      const proteins = await firstValueFrom(this.dfamapi.getProteinData(this.accession, this.payload));
-      if (this.destroyed) {
-        return;
-      }
-      await this.zone.runOutsideAngular(async () => {
-        for (const track of dfamTracks({ tandemRepeats, selfAlignments, relationships, proteins })) {
-          await this.viewer.addTrack(track);
-        }
-      });
-      this.allTracks = true;
-    } finally {
-      this.loading = false;
+  ngAfterViewInit() {
+    this.browserDiv.nativeElement.append(this.view.element);
+    if (this.isNew) {
+      this.view.load();
     }
   }
 

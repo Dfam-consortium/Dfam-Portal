@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Family } from '../shared/dfam-api/types';
 import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
@@ -10,7 +10,7 @@ import { FamilyDataService } from './family-data-service';
     styleUrls: ['./family.component.scss'],
     standalone: false
 })
-export class FamilyComponent implements OnInit {
+export class FamilyComponent implements OnInit, OnDestroy {
 
   // badge: an optional superscript on a tab label (e.g. 'NEW')
   navLinks: { path: string; label: string; available: boolean; badge?: string }[] = [
@@ -40,6 +40,10 @@ export class FamilyComponent implements OnInit {
       }
     });
     this.getFamily();
+  }
+
+  ngOnDestroy() {
+    this.familyDataService.closeBrowserView();
   }
 
   setMenuLabel(label) {
