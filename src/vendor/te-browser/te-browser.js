@@ -495,12 +495,28 @@ async function openAlignment(source) {
 }
 
 // src/tracks/track.js
+var MAX_HEIGHT = 8e3;
 var Track = class {
   constructor(config, browser) {
     this.config = config;
     this.browser = browser;
     this.name = config.name || "";
-    this.maxHeight = config.height || 320;
+    this.hidden = !!config.hidden;
+    this.maxHeight = config.height;
+    this.plotHeight = config.height || 300;
+  }
+  /** True while the track draws a plot that stretches to `plotHeight`, instead of rows that may scroll. */
+  get scaled() {
+    return false;
+  }
+  /** Content taller than this starts in a window of `plotHeight`. */
+  get fitLimit() {
+    return Infinity;
+  }
+  /** Height on the page, and in images, of content that is `full` pixels tall. */
+  shownHeight(full) {
+    if (this.scaled) return full;
+    return Math.min(full, MAX_HEIGHT, this.maxHeight ?? (full > this.fitLimit ? this.plotHeight : full));
   }
   contentHeight() {
     return 40;
@@ -508,6 +524,9 @@ var Track = class {
   draw() {
   }
   hit() {
+  }
+  hover(...at) {
+    return this.hit(...at);
   }
   controls() {
     return [];
@@ -802,7 +821,8 @@ var FULL_RAMP = 0.5;
 var MsaTrack = class _MsaTrack extends Track {
   static modes = [["overview", "Overview"], ["groups", "Groups"], ["differences", "Differences"], ["residues", "Residues"], ["fragments", "Fragments"]];
   constructor(config, browser) {
-    super({ name: "Seed alignment", height: 420, ...config }, browser);
+    super({ name: "Seed alignment", ...config }, browser);
+    this.plotHeight = config.height || 420;
     this.msa = browser.msa;
     const big = this.msa.rows.length > 100;
     this.mode = config.mode || (big ? "overview" : "differences");
@@ -818,9 +838,13 @@ var MsaTrack = class _MsaTrack extends Track {
     this.version = 0;
     this.groupCache = {};
   }
-  get resizable() {
-    return true;
+  get scaled() {
+    return this.mode === "overview" || this.mode === "fragments";
   }
+  get fitLimit() {
+    return 1200;
+  }
+  // thousands of rows would push the other tracks off the page
   summary() {
     const m = this.msa;
     return `${m.rows.length.toLocaleString("en-US")} sequences \xB7 ${pct(m.divergence)} mean divergence, excluding CpG`;
@@ -964,8 +988,8 @@ var MsaTrack = class _MsaTrack extends Track {
   }
   contentHeight() {
     if (this.mode === "groups") return this.groups().length * GROUP_H + 4;
-    if (this.mode === "fragments") return Math.max(200, this.maxHeight);
-    if (this.mode === "overview") return Math.min(this.maxHeight, this.layout().lines.length * 5);
+    if (this.mode === "fragments") return Math.max(200, this.plotHeight);
+    if (this.mode === "overview") return Math.min(this.plotHeight, this.layout().lines.length * 5);
     return this.layout().lines.length * this.rowH;
   }
   // ---- Drawing --------------------------------------------------------------------------------
@@ -1259,6 +1283,10 @@ var MsaTrack = class _MsaTrack extends Track {
     ctx.restore();
   }
   // ---- Interaction ----------------------------------------------------------------------------
+  /** Overview rows can be thinner than a pixel, so details there are shown only on a click. */
+  hover(...at) {
+    return this.mode === "overview" ? void 0 : this.hit(...at);
+  }
   hit(x, y, view, height) {
     const { msa } = this, p = view.axis.position(view.col(x));
     if (this.mode === "fragments") {
@@ -1513,7 +1541,7 @@ var UNLIKE = "#d9e0e8";
 var UNLIKE_ALT = "#e6ebf0";
 var FeatureTrack = class extends Track {
   constructor(config, browser) {
-    super({ height: 300, ...config }, browser);
+    super(config, browser);
     this.display = (config.displayMode || "expanded").toLowerCase() === "expanded" ? "expanded" : "compact";
     this.colorBy = config.colorBy || "class";
     this.sortBy = config.sortBy || "position";
@@ -1854,11 +1882,11 @@ var SelfPairTrack = class extends FeatureTrack {
   legend() {
     return [{ label: "Forward", color: FORWARD }, { label: "Reverse complement", color: REVERSED }];
   }
-  get resizable() {
+  get scaled() {
     return this.mode === "dotplot";
   }
   contentHeight(view) {
-    return this.mode === "dotplot" ? Math.max(120, this.maxHeight) : super.contentHeight(view);
+    return this.mode === "dotplot" ? Math.max(120, this.plotHeight) : super.contentHeight(view);
   }
   draw(ctx, view, port) {
     this.mode === "dotplot" ? this.drawDotPlot(ctx, view, port.height) : super.draw(ctx, view, port);
@@ -2020,7 +2048,7 @@ var CSS = `
 .teb-seg button{border-radius:0;margin-left:-1px}
 .teb-seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}
 .teb-seg button:last-child{border-radius:0 4px 4px 0}
-.teb-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:7px 12px 5px;border-top:1px solid #e9edf0;font-size:12px}
+.teb-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:7px 62px 5px 12px;border-top:1px solid #e9edf0;font-size:12px}
 .teb-head b{font-weight:600}
 .teb-head label{display:inline-flex;align-items:center;gap:5px;color:#5b6773}
 .teb-head :is(button,select){height:22px;padding:0 6px;font-size:12px}
@@ -2029,6 +2057,14 @@ var CSS = `
 .teb-more::after{content:'';display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:2px}
 .teb-more[aria-expanded=true]::after{border:4px solid transparent;border-bottom-color:currentColor;border-top:0}
 .teb-options{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px;background:#f6f7f9;border-radius:4px;padding:5px 8px}
+.teb .teb-head .teb-handle{width:14px;height:18px;padding:0;margin-right:-4px;border:0;cursor:grab;touch-action:none;background:radial-gradient(circle,#8a96a3 1.1px,transparent 1.5px) center/5px 5px}
+.teb .teb-head .teb-handle:hover{background-color:#e9edf0}
+.teb .teb-head .teb-handle:active{cursor:grabbing}
+.teb .teb-head .teb-hide{position:absolute;top:7px;right:10px;border-color:transparent;color:#5b6773;padding:0 5px;font-size:15px;line-height:1}
+.teb .teb-head .teb-size{position:absolute;top:7px;right:34px;border-color:transparent;color:#5b6773;padding:0 5px;display:inline-flex;align-items:center}
+.teb .teb-head :is(.teb-size,.teb-hide):hover{border-color:#c3cad2}
+.teb-moving{opacity:.45}
+.teb-dropline{position:absolute;left:0;right:0;height:3px;background:#2a78d6;display:none;z-index:7;pointer-events:none}
 .teb-legend{display:flex;flex-wrap:wrap;gap:2px 10px;color:#5b6773}
 .teb-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
 .teb-legend i.line{height:2px;vertical-align:3px}
@@ -2054,11 +2090,14 @@ var CSS = `
 .teb-pop{position:relative;display:inline-block}
 .teb-pop>div{display:none;position:absolute;right:0;top:30px;z-index:8;background:#fff;border:1px solid #c3cad2;border-radius:5px;box-shadow:0 3px 12px rgba(20,30,40,.16);padding:8px;width:220px}
 .teb-pop.open>div{display:grid;gap:6px}
+.teb-pop label{display:flex;align-items:center;gap:6px}
+.teb-pop input{height:auto;margin:0;flex:none}
 .teb-drop{outline:2px dashed #2a78d6;outline-offset:-4px}
 `;
 
 // src/browser.js
 var GUTTER = 156;
+var MIN_HEIGHT = 40;
 var RIGHT = 18;
 var MAX_SCALE = 24;
 var trackTypes = /* @__PURE__ */ new Map([
@@ -2161,6 +2200,33 @@ var TEBrowser = class {
   removeTrack(track) {
     track.dom.remove();
     this.tracks = this.tracks.filter((t) => t !== track);
+    this.#trackButton();
+  }
+  /** Hide a track, here and in saved images, or show it again. */
+  setHidden(track, hidden = true) {
+    track.hidden = hidden;
+    this.#unpin();
+    this.#leave();
+    this.#trackButton();
+    this.render();
+  }
+  /** Move a track in front of another, or to the end. Nothing goes above the ruler. */
+  moveTrack(track, before) {
+    if (track instanceof RulerTrack || track === before) return;
+    const rest = this.tracks.filter((t) => t !== track);
+    let i = before ? rest.indexOf(before) : rest.length;
+    while (rest[i] instanceof RulerTrack) i++;
+    const next = rest[i]?.dom ?? null, top = track.body.scrollTop;
+    rest.splice(i, 0, track);
+    this.tracks = rest;
+    this.#unpin();
+    this.list.insertBefore(track.dom, next);
+    track.body.scrollTop = top;
+    this.render();
+  }
+  /** Tracks on screen that can be reordered, from the top. */
+  #movable() {
+    return this.tracks.filter((t) => !t.hidden && !(t instanceof RulerTrack));
   }
   /** Open files chosen or dropped by the user: an alignment replaces the family, BED adds a track. */
   async openFiles(files) {
@@ -2230,12 +2296,15 @@ var TEBrowser = class {
     if (!this.view) return;
     const ratio = window.devicePixelRatio || 1;
     for (const t of this.tracks) {
+      t.dom.style.display = t.hidden ? "none" : "";
+      if (t.hidden) continue;
       this.#header(t);
-      const full = t.contentHeight(this.view), h = Math.max(1, Math.round(Math.min(full, t.maxHeight)));
+      const full = t.contentHeight(this.view), h = Math.max(1, Math.round(t.shownHeight(full)));
       t.body.style.height = `${h}px`;
       t.spacer.style.height = `${Math.max(0, full - h)}px`;
       t.body.style.overflowY = full > h + 1 ? "auto" : "hidden";
-      t.grip.style.display = t.resizable || full > h || t.resized ? "" : "none";
+      t.grip.style.display = t.name && (t.scaled || full > 2 * MIN_HEIGHT) ? "" : "none";
+      t.grip.title = t.scaled ? "Drag to change the height" : "Drag up to show less, or double-click to switch between everything and a short view";
       const c = t.canvas;
       if (c.width !== Math.round(this.width * ratio) || c.height !== Math.round(h * ratio)) {
         c.width = Math.round(this.width * ratio);
@@ -2253,10 +2322,10 @@ var TEBrowser = class {
     if (document.activeElement !== this.locus) this.locus.value = `${a}-${b}`;
   }
   // ---- Export ---------------------------------------------------------------------------------
-  /** Draw every track into one context. `full` includes rows that are scrolled out of view. */
+  /** Draw the tracks that are not hidden into one context. `full` includes rows that are scrolled out of view. */
   #compose(make, full) {
-    const parts = this.tracks.map((t) => {
-      const content = t.contentHeight(this.view), height = full ? content : Math.min(content, t.maxHeight);
+    const parts = this.tracks.filter((t) => !t.hidden).map((t) => {
+      const content = t.contentHeight(this.view), height = full ? content : t.shownHeight(content);
       return { t, height, top: full ? 0 : Math.min(t.body.scrollTop, content - height), head: t.name ? 22 : 6 };
     });
     const total = Math.ceil(parts.reduce((s, p) => s + p.height + p.head, 34) + 10), ctx = make(this.width, total);
@@ -2354,9 +2423,13 @@ var TEBrowser = class {
     this.posLabel = el("div", { className: "teb-pos" });
     this.selection = el("div", { className: "teb-sel" });
     this.tip = el("div", { className: "teb-tip" });
-    this.list.append(this.vLine, this.hLine, this.posLabel, this.selection, this.tip);
+    this.dropLine = el("div", { className: "teb-dropline" });
+    this.list.append(this.vLine, this.hLine, this.posLabel, this.selection, this.tip, this.dropLine);
     container.append(this.root);
     this.root.addEventListener("keydown", (e) => this.#key(e));
+    this.root.addEventListener("pointerdown", (e) => {
+      for (const p of this.root.querySelectorAll(".teb-pop.open")) if (!p.contains(e.target)) p.classList.remove("open");
+    });
     this.list.addEventListener("pointerleave", () => this.#leave());
     if (this.config.openFiles !== false) this.root.addEventListener("dragover", (e) => {
       e.preventDefault();
@@ -2394,26 +2467,49 @@ var TEBrowser = class {
       this.#leave();
     });
     cross.setAttribute("aria-pressed", this.crosshair);
-    const menu = el("span", { className: "teb-pop" });
-    const panel = el(
+    const popup = (text2, title, panel, opening) => {
+      const menu2 = el("span", { className: "teb-pop" }), b = button(text2, title, () => {
+        const open2 = menu2.classList.toggle("open");
+        b.setAttribute("aria-expanded", open2);
+        if (!open2) return;
+        opening?.();
+        panel.style.right = "0px";
+        const over = this.root.getBoundingClientRect().left + 4 - panel.getBoundingClientRect().left;
+        if (over > 0) panel.style.right = `${-over}px`;
+      });
+      menu2.append(b, panel);
+      return menu2;
+    };
+    const save = (kind) => {
+      menu.classList.remove("open");
+      this.#save(kind);
+    };
+    const fullLabel = el("label", {}, this.fullBox, " Include rows scrolled out of view");
+    const menu = popup("Save image", "Save as PNG or SVG", el(
       "div",
       {},
-      el("label", {}, this.fullBox, " Include rows scrolled out of view"),
-      button("PNG", "", () => {
-        menu.classList.remove("open");
-        this.#save("png");
-      }),
-      button("SVG", "", () => {
-        menu.classList.remove("open");
-        this.#save("svg");
-      })
-    );
-    menu.append(button("Save image", "Save as PNG or SVG", () => {
-      if (!menu.classList.toggle("open")) return;
-      panel.style.right = "0px";
-      const over = this.root.getBoundingClientRect().left + 4 - panel.getBoundingClientRect().left;
-      if (over > 0) panel.style.right = `${-over}px`;
-    }), panel);
+      fullLabel,
+      button("PNG", "", () => save("png")),
+      button("SVG", "", () => save("svg"))
+    ), () => {
+      const cut = this.tracks.some((t) => {
+        const full = t.contentHeight(this.view);
+        return !t.hidden && t.shownHeight(full) < full;
+      });
+      fullLabel.style.display = cut ? "" : "none";
+      if (!cut) this.fullBox.checked = false;
+    });
+    const list = el("div", {});
+    const tracks = popup("Tracks", "Choose which tracks to show, here and in saved images", list, () => list.replaceChildren(
+      ...this.tracks.filter((t) => !(t instanceof RulerTrack)).map((t) => el(
+        "label",
+        {},
+        el("input", { type: "checkbox", checked: !t.hidden, onchange: (e) => this.setHidden(t, !e.target.checked) }),
+        ` ${t.name || "Unnamed track"}`
+      ))
+    ));
+    this.tracksButton = tracks.firstChild;
+    this.#trackButton();
     const items = [
       el("span", { className: "teb-title", textContent: this.#title() }),
       el("span", { className: "teb-sub", textContent: `${this.consensus.length.toLocaleString("en-US")} bp`, title: this.msa?.description || "" })
@@ -2438,7 +2534,7 @@ var TEBrowser = class {
       items.push(s);
     }
     const open = this.config.openFiles === false ? [] : [button("Open\u2026", "Open an alignment (Stockholm, aligned FASTA, CoMSA) or a BED file", () => this.fileInput.click())];
-    items.push(cross, ...open, menu, this.fileInput);
+    items.push(cross, ...open, tracks, menu, this.fileInput);
     this.bar.replaceChildren(...items);
   }
   #add(t) {
@@ -2446,7 +2542,20 @@ var TEBrowser = class {
     t.canvas = el("canvas");
     t.spacer = el("div");
     t.body = el("div", { className: "teb-body" }, t.canvas, t.spacer);
-    t.grip = el("div", { className: "teb-grip", title: "Drag to resize" });
+    t.grip = el("div", { className: "teb-grip" });
+    t.handle = el("button", { type: "button", className: "teb-handle", title: "Drag to reorder (or press the up and down arrow keys)" });
+    t.handle.setAttribute("aria-label", `Move ${t.name}`);
+    t.handle.dataset.key = "handle";
+    t.handle.addEventListener("pointerdown", (e) => this.#reorder(e, t));
+    t.handle.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      e.preventDefault();
+      e.stopPropagation();
+      const tracks = this.#movable(), i = tracks.indexOf(t);
+      if (e.key === "ArrowUp" ? i === 0 : i === tracks.length - 1) return;
+      this.moveTrack(t, tracks[e.key === "ArrowUp" ? i - 1 : i + 2]);
+      t.handle.focus();
+    });
     t.dom = el("section", {}, t.head, t.body, t.grip);
     t.head.style.display = t.name ? "" : "none";
     this.tracks.push(t);
@@ -2458,6 +2567,7 @@ var TEBrowser = class {
     t.body.addEventListener("wheel", (e) => this.#wheel(e), { passive: false });
     t.canvas.addEventListener("pointerdown", (e) => this.#down(e, t));
     t.canvas.addEventListener("pointermove", (e) => this.#move(e, t));
+    t.canvas.addEventListener("pointerleave", () => this.#leave());
     t.canvas.addEventListener("dblclick", (e) => {
       if (!(t instanceof RulerTrack)) this.#unpin();
       this.zoom(e.shiftKey ? 0.5 : 2, this.view.col(e.offsetX));
@@ -2467,18 +2577,99 @@ var TEBrowser = class {
       const y = e.clientY, h = t.body.clientHeight;
       t.grip.setPointerCapture(e.pointerId);
       t.grip.onpointermove = (m) => {
-        t.maxHeight = Math.max(40, h + m.clientY - y);
-        t.resized = true;
+        if (!m.buttons) {
+          t.grip.onpointermove = null;
+          return;
+        }
+        const to = Math.max(MIN_HEIGHT, h + m.clientY - y);
+        if (t.scaled) t.plotHeight = to;
+        else t.maxHeight = to >= t.contentHeight(this.view) ? Infinity : to;
         this.render();
       };
       t.grip.onpointerup = () => {
         t.grip.onpointermove = null;
       };
     });
+    t.grip.addEventListener("dblclick", () => this.#toggleHeight(t));
+  }
+  /** 'fit', 'window', or undefined for a track that has no use for a window. */
+  #heightState(t) {
+    const full = t.contentHeight(this.view);
+    if (t.scaled || !t.name) return;
+    if (t.shownHeight(full) < full && t.maxHeight !== Infinity) return "window";
+    return full > t.plotHeight ? "fit" : void 0;
+  }
+  #toggleHeight(t) {
+    const state = this.#heightState(t);
+    if (!state) return;
+    t.maxHeight = state === "fit" ? t.plotHeight : Infinity;
+    this.#unpin();
+    this.#draw();
+    if (state === "fit") t.dom.scrollIntoView({ block: "nearest" });
+  }
+  #trackButton() {
+    if (!this.tracksButton) return;
+    const n = this.tracks.filter((t) => t.hidden).length;
+    this.tracksButton.textContent = n ? `Tracks (${n} hidden)` : "Tracks";
+  }
+  /** Drag a track by its handle: a line shows where it will go. */
+  #reorder(e, t) {
+    if (e.button) return;
+    e.preventDefault();
+    t.handle.focus({ preventScroll: true });
+    this.#unpin();
+    this.#leave();
+    const tracks = this.#movable(), from = tracks.indexOf(t), scroller = scrollParent(this.root);
+    let y = e.clientY, moved = false, to = from, frame;
+    t.handle.setPointerCapture(e.pointerId);
+    const place = () => {
+      const boxes = tracks.map((t2) => t2.dom.getBoundingClientRect());
+      to = boxes.findIndex((b) => y < (b.top + b.bottom) / 2);
+      if (to < 0) to = tracks.length;
+      const edge = to < tracks.length ? boxes[to].top : boxes.at(-1).bottom, same = to === from || to === from + 1;
+      Object.assign(this.dropLine.style, { display: same ? "none" : "block", top: `${edge - this.list.getBoundingClientRect().top - 1}px` });
+    };
+    const step = () => {
+      const box = scroller === document.scrollingElement ? { top: 0, bottom: window.innerHeight } : scroller.getBoundingClientRect();
+      const d = y < box.top + 40 ? y - box.top - 40 : y > box.bottom - 40 ? y - box.bottom + 40 : 0;
+      if (d) {
+        scroller.scrollTop += Math.max(-20, Math.min(20, d / 2));
+        place();
+      }
+      frame = requestAnimationFrame(step);
+    };
+    const move = (m) => {
+      if (m.pointerId !== e.pointerId) return;
+      if (!m.buttons) return end(true);
+      y = m.clientY;
+      if (!moved && Math.abs(y - e.clientY) < 4) return;
+      if (!moved) {
+        moved = true;
+        t.dom.classList.add("teb-moving");
+        step();
+      }
+      place();
+    };
+    const events = { pointermove: move, pointerup: (u) => {
+      if (u.pointerId === e.pointerId) end(true);
+    }, pointercancel: () => end(false), keydown: (k) => {
+      if (k.key === "Escape") end(false);
+    } };
+    const end = (drop) => {
+      for (const [name, f2] of Object.entries(events)) window.removeEventListener(name, f2, true);
+      cancelAnimationFrame(frame);
+      this.dropLine.style.display = "none";
+      t.dom.classList.remove("teb-moving");
+      if (drop && moved && to !== from && to !== from + 1) {
+        this.moveTrack(t, tracks[to]);
+        t.handle.focus({ preventScroll: true });
+      }
+    };
+    for (const [name, f2] of Object.entries(events)) window.addEventListener(name, f2, true);
   }
   /** Header controls are rebuilt only when what they show has changed. */
   #header(t) {
-    const controls = t.controls(), legend = t.legend(), key = JSON.stringify([t.name, t.summary(), controls, legend, t.optionsOpen]);
+    const controls = t.controls(), legend = t.legend(), state = this.#heightState(t), key = JSON.stringify([state, t.name, t.summary(), controls, legend, t.optionsOpen]);
     if (key === t.headKey) return;
     t.headKey = key;
     const focus = t.head.contains(document.activeElement) ? document.activeElement.dataset.key : void 0;
@@ -2523,13 +2714,27 @@ var TEBrowser = class {
       b.dataset.key = "options";
       extra.push(b);
     }
+    const size2 = [];
+    if (state) {
+      const text2 = state === "fit" ? "Shrink to a scrolling window" : "Expand to show everything";
+      const b = el("button", { type: "button", className: "teb-size", title: text2, onclick: () => this.#toggleHeight(t) });
+      b.innerHTML = `<svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${state === "fit" ? "M6 0V5M3 2.5L6 5.5L9 2.5M6 14V9M3 11.5L6 8.5L9 11.5" : "M6 6V1M3 3.5L6 .8L9 3.5M6 8V13M3 10.5L6 13.2L9 10.5"}"/></svg>`;
+      b.setAttribute("aria-label", `${text2}: ${t.name}`);
+      b.dataset.key = "size";
+      size2.push(b);
+    }
+    const hide = el("button", { type: "button", className: "teb-hide", textContent: "\xD7", title: "Hide this track (use Tracks, at the top, to show it again)", onclick: () => this.setHidden(t) });
+    hide.setAttribute("aria-label", `Hide ${t.name}`);
     t.head.replaceChildren(
+      t.handle,
       el("b", { textContent: t.name }),
       el("span", { className: "teb-sub", textContent: t.summary() }),
       ...main.map(node),
       ...extra,
       el("span", { className: "teb-space" }),
       el("span", { className: "teb-legend" }, ...legend.map((l) => el("span", {}, ...l.color ? [el("i", { className: l.shape || "", style: { background: l.color } })] : [], l.label))),
+      ...size2,
+      hide,
       ...more.length && t.optionsOpen ? [el("div", { className: "teb-options" }, ...more.map(node))] : []
     );
     if (focus) t.head.querySelector(`[data-key="${quoted(focus)}"]`)?.focus();
@@ -2596,8 +2801,8 @@ var TEBrowser = class {
     t.canvas.addEventListener("pointerup", up);
     t.canvas.addEventListener("pointercancel", up);
   }
-  #hit(e, t) {
-    return t.hit(e.offsetX, e.offsetY + t.body.scrollTop, this.view, t.canvas.clientHeight);
+  #hit(e, t, kind = "hit") {
+    return t[kind](e.offsetX, e.offsetY + t.body.scrollTop, this.view, t.canvas.clientHeight);
   }
   #move(e, t) {
     const box = this.list.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
@@ -2614,7 +2819,7 @@ var TEBrowser = class {
       this.posLabel.style.top = `${Math.max(0, y - 21)}px`;
     }
     if (this.pinned) return;
-    const info = e.buttons ? void 0 : this.#hit(e, t);
+    const info = e.buttons ? void 0 : this.#hit(e, t, "hover");
     info ? this.#tip(info, x, y) : this.tip.style.display = "none";
   }
   #leave() {
@@ -2670,6 +2875,12 @@ var TEBrowser = class {
     this.tip.classList.add("pinned");
   }
 };
+function scrollParent(e) {
+  for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight) return p;
+  }
+  return document.scrollingElement;
+}
 var quoted = (s) => s.replace(/["\\]/g, "\\$&");
 async function copyText(text2) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text2);
@@ -2685,7 +2896,8 @@ async function copyText(text2) {
 function dfamTracks({ tandemRepeats, selfAlignments, relationships, proteins } = {}) {
   const zero = (f2, ...keys) => ({ ...f2, ...Object.fromEntries(["start", ...keys].map((k) => [k, f2[k] - 1])) });
   return [
-    { type: "annotation", name: "Tandem Repeats (ULTRA)", features: tandemRepeats?.map((f2) => zero(f2)) },
+    // ULTRA calls every repeat '+', which says nothing, so the strand is left out
+    { type: "annotation", name: "Tandem Repeats (ULTRA)", features: tandemRepeats?.map(({ strand, ...f2 }) => zero(f2)) },
     { type: "selfpair", name: "Self Alignments", features: selfAlignments?.map((f2) => zero(f2, "pstart", "sstart")) },
     {
       type: "chain",
