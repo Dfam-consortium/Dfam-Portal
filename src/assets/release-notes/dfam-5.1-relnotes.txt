@@ -405,7 +405,7 @@ docs/release-notes/dfam-5.1-sources.md.]]
     - The Browser tab of each family page has a new TE Browser. It is now our
       own open source viewer, te-browser
       (https://github.com/Dfam-consortium/te-browser), in place of the one
-      introduced with Dfam 4.0. The seed alignment can be shown in four views,
+      introduced with Dfam 4.0. The seed alignment can be shown in three views,
       from an overview of every sequence to the individual bases, and curated
       coding sequences have their own track. Tracks can be reordered, hidden
       and resized, and the picture saved as a PNG or SVG image. The same
