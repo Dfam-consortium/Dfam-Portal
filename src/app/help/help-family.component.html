@@ -90,10 +90,11 @@
 <mat-card appearance="raised" id="features">
   <mat-card-content>
   <h3>Features</h3>
-  <p>The Features tab lists what is known about the coding potential of the
-  family's consensus sequence: curated coding sequences, and computed matches
-  to a database of transposable element proteins. All positions are 1-based
-  and refer to the consensus sequence (see the <a href="/help/family#model">Model</a> tab). If a family has neither, the tab says so.</p>
+  <p>The Features tab lists the curated features of the family's consensus
+  sequence. All positions are 1-based and refer to the consensus sequence (see
+  the <a href="/help/family#model">Model</a> tab). If a family has none, the tab says so. Similarities to known
+  transposable element proteins are computed on request on the
+  <a href="/help/family#tebrowser">Browser</a> tab.</p>
 
   <h4>Coding Sequences</h4>
   <p>For some families we provide a curated set of TE-derived proteins. Most
@@ -134,17 +135,6 @@
     </div>
   </div>
 
-  <h4>Protein Matches (computed)</h4>
-  <p>Matches of the consensus to the Dfam database of transposable element
-  proteins, found by BlastX. Unlike the coding sequences above, these are
-  computed automatically, for uncurated (DR) families too, and are not
-  reviewed: they indicate homology to known TE proteins, and may be partial,
-  overlapping or on the opposite strand to a curated coding sequence. Each
-  match lists the protein and its classification, the region of the consensus
-  it covers (with the aligned blocks if the alignment is split, e.g. by
-  frameshifts or introns), the strand, the aligned range of the protein, and
-  the E-value of the match.</p>
-
   <h4>Other Features</h4>
   <p>Other annotated features of the consensus, such as transcription factor
   binding sites or sequence-specific structures, when a family has them.</p>
@@ -161,7 +151,7 @@
   </p>
   <p>
   This tab replaces the separate <em>SEED</em> and <em>RELATIONSHIPS</em> tabs, and the feature map of the
-  old <em>FEATURES</em> tab. Coding sequences and protein matches are listed on the
+  old <em>FEATURES</em> tab. Curated coding sequences are also listed on the
   <a href="/help/family#features">Features</a> tab.
   </p>
   <p>

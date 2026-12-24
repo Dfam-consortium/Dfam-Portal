@@ -1,7 +1,6 @@
 import { CodingSequence, FamilyFeature } from '../shared/dfam-api/types';
 import {
-  cdsExonCount, cdsExons, cdsLength, cleanTranslation, emblLocation, featureAttributes,
-  otherFeatures, parseSegments, proteinLength, proteinMatchRow, proteinMatchRows, splitProteinLabel,
+  cdsExonCount, cdsExons, cdsLength, cleanTranslation, emblLocation, otherFeatures, proteinLength,
 } from './family-features-format';
 
 function cds(fields: Partial<CodingSequence>): CodingSequence {
@@ -9,14 +8,6 @@ function cds(fields: Partial<CodingSequence>): CodingSequence {
     product: 'P', translation: null, description: null, start: null, end: null,
     exon_count: null, exon_starts: null, exon_ends: null, reverse: false, ...fields,
   } as CodingSequence;
-}
-
-function match(start: number, end: number, label: string, attrs: Record<string, string>): FamilyFeature {
-  return {
-    type: 'protein_match', description: 'BlastX match to TE protein DB',
-    model_start_pos: start, model_end_pos: end, label,
-    attributes: Object.keys(attrs).map(k => ({ attribute: k, value: attrs[k] })),
-  };
 }
 
 describe('family features formatting', () => {
@@ -76,45 +67,12 @@ describe('family features formatting', () => {
     expect(cleanTranslation(' MK\nV* ')).toBe('MKV*');
   });
 
-  it('parses prot_segments into ascending ranges', () => {
-    expect(parseSegments('2,1157,1183,1812')).toEqual([[2, 1157], [1183, 1812]]);
-    expect(parseSegments('8551,7607')).toEqual([[7607, 8551]]);
-    expect(parseSegments('1,2,3')).toEqual([]);
-    expect(parseSegments('a,b')).toEqual([]);
-    expect(parseSegments(undefined)).toEqual([]);
-  });
-
-  it('splits protein labels at #', () => {
-    expect(splitProteinLabel('Arnold2_tp#DNA/MULE-MuDR')).toEqual(['Arnold2_tp', 'DNA/MULE-MuDR']);
-    expect(splitProteinLabel('Gret1')).toEqual(['Gret1', '']);
-    expect(splitProteinLabel(null)).toEqual(['', '']);
-  });
-
-  it('turns a protein_match feature into a table row', () => {
-    const f = match(1058, 3742, 'Arnold2_tp#DNA/MULE-MuDR', {
-      evalue: '0.0', orientation: '+', prot_end: '721',
-      prot_segments: '1058,1534,1855,3435,3545,3742', prot_start: '1',
+  it('leaves out computed protein matches, and gives the others in consensus order', () => {
+    const feature = (type: string, start: number, end: number): FamilyFeature => ({
+      type, description: null, model_start_pos: start, model_end_pos: end, label: 'X', attributes: [],
     });
-    expect(featureAttributes(f)['evalue']).toBe('0.0');
-    expect(proteinMatchRow(f)).toEqual({
-      protein: 'Arnold2_tp', proteinClass: 'DNA/MULE-MuDR', start: 1058, end: 3742, strand: '+',
-      segments: '1058..1534, 1855..3435, 3545..3742', protStart: 1, protEnd: 721, evalue: '0.0',
-    });
-    const one = proteinMatchRow(match(7607, 8551, 'Arnold2_pt1#DNA/MULE-MuDR',
-      { orientation: '-', prot_segments: '7607,8551' }));
-    expect(one.segments).toBe('');
-    expect(one.strand).toBe('-');
-    expect(one.protStart).toBeNull();
-  });
-
-  it('separates protein matches from other features, in consensus order', () => {
-    const other: FamilyFeature = {
-      type: 'tfbs', description: null, model_start_pos: 5, model_end_pos: 9, label: 'X', attributes: [],
-    };
-    const feats = [match(300, 400, 'B#x', {}), other, match(10, 20, 'A#x', {})];
-    expect(proteinMatchRows(feats).map(r => r.protein)).toEqual(['A', 'B']);
-    expect(otherFeatures(feats)).toEqual([other]);
-    expect(proteinMatchRows(null)).toEqual([]);
+    const a = feature('tfbs', 5, 9), b = feature('tRNA', 5, 7);
+    expect(otherFeatures([feature('protein_match', 1, 400), a, b])).toEqual([b, a]);
     expect(otherFeatures(undefined)).toEqual([]);
   });
 });

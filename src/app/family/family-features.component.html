@@ -2,7 +2,8 @@
   @if (family) {
     <div class="content">
       @if (!hasAny) {
-        <p class="no-features">No features are recorded for this family.</p>
+        <p class="no-features">No curated features are recorded for this family. Its similarity to known TE
+          proteins can be computed on the Browser tab.</p>
       }
 
       @if (codingSeqs.length) {
@@ -60,57 +61,6 @@
               </mat-card-content>
             </mat-card>
           }
-        </div>
-      }
-
-      @if (proteinMatches.length) {
-        <h3 class="underline-span">Protein Matches (computed)
-          <dfam-help-icon link="/help/family#features" [tooltip]="help.protein_matches"></dfam-help-icon>
-        </h3>
-        <p class="section-note">
-          Homology hits found by BlastX of the consensus against the Dfam TE protein
-          database. These are computed, not curated: they show which known TE
-          proteins the family resembles, and need not match the curated coding
-          sequences.
-        </p>
-        <div class="table-wrap">
-        <table mat-table [dataSource]="proteinMatches">
-          <ng-container matColumnDef="protein">
-            <th mat-header-cell *matHeaderCellDef>Protein</th>
-            <td mat-cell *matCellDef="let m">{{m.protein}}</td>
-          </ng-container>
-          <ng-container matColumnDef="proteinClass">
-            <th mat-header-cell *matHeaderCellDef>Protein class</th>
-            <td mat-cell *matCellDef="let m">{{m.proteinClass}}</td>
-          </ng-container>
-          <ng-container matColumnDef="region">
-            <th mat-header-cell *matHeaderCellDef>Consensus region</th>
-            <td mat-cell *matCellDef="let m">
-              {{m.start}}..{{m.end}}
-              @if (m.segments) {
-                <div class="segments">blocks {{m.segments}}</div>
-              }
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="strand">
-            <th mat-header-cell *matHeaderCellDef>Strand</th>
-            <td mat-cell *matCellDef="let m">{{m.strand}}</td>
-          </ng-container>
-          <ng-container matColumnDef="protein_range">
-            <th mat-header-cell *matHeaderCellDef>Protein range (aa)</th>
-            <td mat-cell *matCellDef="let m">
-              @if (m.protStart !== null && m.protEnd !== null) {
-                {{m.protStart}}..{{m.protEnd}}
-              }
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="evalue">
-            <th mat-header-cell *matHeaderCellDef>E-value</th>
-            <td mat-cell *matCellDef="let m">{{m.evalue}}</td>
-          </ng-container>
-          <tr mat-header-row *matHeaderRowDef="matchColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: matchColumns"></tr>
-        </table>
         </div>
       }
 

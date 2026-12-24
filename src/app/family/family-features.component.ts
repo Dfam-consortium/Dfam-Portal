@@ -4,7 +4,7 @@ import { DfamAPIService } from '../shared/dfam-api/dfam-api.service';
 import { CodingSequence, Family, FamilyFeature } from '../shared/dfam-api/types';
 import {
   cdsExonCount, cdsLength, cleanTranslation, emblLocation, otherFeatures,
-  ProteinMatchRow, proteinLength, proteinMatchRows,
+  proteinLength,
 } from './family-features-format';
 
 // One coding sequence as the template shows it.
@@ -69,17 +69,13 @@ export class FamilyFeaturesComponent implements OnInit {
 
   help = {
     coding_seqs: 'Curated coding sequences (CDS) annotated on the consensus sequence',
-    protein_matches: 'Computed BlastX matches of the consensus to the Dfam TE protein database ' +
-      '(not curated annotations)',
     other: 'Other annotated features of the consensus sequence',
   };
 
-  matchColumns = ['protein', 'proteinClass', 'region', 'strand', 'protein_range', 'evalue'];
   otherColumns = ['type', 'label', 'region', 'description', 'attributes'];
 
   family: Family;
   codingSeqs: CdsView[] = [];
-  proteinMatches: ProteinMatchRow[] = [];
   others: FamilyFeature[] = [];
 
   // Index of the CDS whose translation was just copied (shows a check mark).
@@ -96,7 +92,7 @@ export class FamilyFeaturesComponent implements OnInit {
   }
 
   get hasAny(): boolean {
-    return !!(this.codingSeqs.length || this.proteinMatches.length || this.others.length);
+    return !!(this.codingSeqs.length || this.others.length);
   }
 
   getFamily() {
@@ -107,7 +103,6 @@ export class FamilyFeaturesComponent implements OnInit {
   setFamily(data: Family) {
     this.family = data;
     this.codingSeqs = (data?.coding_seqs || []).map(cdsView);
-    this.proteinMatches = proteinMatchRows(data?.features);
     this.others = otherFeatures(data?.features);
   }
 

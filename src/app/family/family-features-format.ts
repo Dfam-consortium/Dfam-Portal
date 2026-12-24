@@ -68,84 +68,8 @@ export function proteinLength(translation: string | null | undefined): number {
   return translation.replace(/\s+/g, '').replace(/\*$/, '').length;
 }
 
-// Attributes of a feature as a name -> value map.
-export function featureAttributes(f: FamilyFeature): Record<string, string> {
-  const attrs: Record<string, string> = {};
-  (f.attributes || []).forEach(a => { attrs[a.attribute] = a.value; });
-  return attrs;
-}
-
-// 'a,b,c,d' -> [[a,b],[c,d]] (ascending ranges). Malformed input gives [].
-export function parseSegments(value: string | null | undefined): Range[] {
-  if (!value) {
-    return [];
-  }
-  const nums = value.split(',').map(x => x.trim()).filter(x => x !== '').map(Number);
-  if (nums.length % 2 !== 0 || nums.some(n => !Number.isFinite(n))) {
-    return [];
-  }
-  const segs: Range[] = [];
-  for (let i = 0; i < nums.length; i += 2) {
-    segs.push(orderRange(nums[i], nums[i + 1]));
-  }
-  return segs.sort((a, b) => a[0] - b[0]);
-}
-
-export interface ProteinMatchRow {
-  protein: string;          // TE protein database entry, e.g. 'L1-1_Cja_gag'
-  proteinClass: string;     // its classification, e.g. 'LINE/L1' ('' if none)
-  start: number;            // region on the consensus (1-based, closed)
-  end: number;
-  strand: string;           // '+', '-' or '' if unknown
-  segments: string;         // aligned blocks, e.g. '2..1157, 1183..1812' ('' when one block)
-  protStart: number | null; // aligned range on the protein
-  protEnd: number | null;
-  evalue: string;
-}
-
-// 'Name#Class/Subclass' -> ['Name', 'Class/Subclass'].
-export function splitProteinLabel(label: string | null | undefined): [string, string] {
-  if (!label) {
-    return ['', ''];
-  }
-  const i = label.indexOf('#');
-  return i < 0 ? [label, ''] : [label.slice(0, i), label.slice(i + 1)];
-}
-
-function intOrNull(v: string | undefined): number | null {
-  if (v === undefined || v === null || v === '') {
-    return null;
-  }
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
-}
-
-export function proteinMatchRow(f: FamilyFeature): ProteinMatchRow {
-  const attrs = featureAttributes(f);
-  const [protein, proteinClass] = splitProteinLabel(f.label);
-  const segs = parseSegments(attrs['prot_segments']);
-  return {
-    protein,
-    proteinClass,
-    start: f.model_start_pos,
-    end: f.model_end_pos,
-    strand: attrs['orientation'] || '',
-    segments: segs.length > 1 ? segs.map(rangeText).join(', ') : '',
-    protStart: intOrNull(attrs['prot_start']),
-    protEnd: intOrNull(attrs['prot_end']),
-    evalue: attrs['evalue'] || '',
-  };
-}
-
-// Protein-match rows in consensus order.
-export function proteinMatchRows(features: FamilyFeature[] | null | undefined): ProteinMatchRow[] {
-  return (features || [])
-    .filter(f => f.type === 'protein_match')
-    .map(proteinMatchRow)
-    .sort((a, b) => a.start - b.start || a.end - b.end);
-}
-
-// Features other than protein matches, in consensus order.
+// The curated features, in consensus order. protein_match features are computed; the Browser tab
+// makes its own.
 export function otherFeatures(features: FamilyFeature[] | null | undefined): FamilyFeature[] {
   return (features || [])
     .filter(f => f.type !== 'protein_match')

@@ -73,9 +73,9 @@ describe('FamilyFeaturesComponent', () => {
   const headings = (el: HTMLElement) =>
     Array.from(el.querySelectorAll('h3')).map(h => h.textContent.trim());
 
-  it('shows coding sequences and computed protein matches', () => {
+  it('shows coding sequences, but not computed protein matches', () => {
     const el = render(family('DF007630580', [REPBASE_CDS], [PROTEIN_MATCH]));
-    expect(headings(el)).toEqual(['Coding Sequences', 'Protein Matches (computed)']);
+    expect(headings(el)).toEqual(['Coding Sequences']);
     expect(el.querySelector('.location').textContent)
       .toBe('complement(join(4619..4666,14611..14953))');
     const fields = el.querySelector('.cds-fields').textContent.replace(/\s+/g, ' ');
@@ -84,10 +84,8 @@ describe('FamilyFeaturesComponent', () => {
     expect(fields).toContain('391 nt, 8 aa');
     expect(el.querySelector('.tag')).toBeNull();
     expect(el.querySelector('mat-panel-title').textContent).toContain('Translation (8 aa)');
-    const cells = Array.from(el.querySelectorAll('td')).map(td => td.textContent.trim().replace(/\s+/g, ' '));
-    expect(cells).toEqual(['Arnold2_tp', 'DNA/MULE-MuDR', '1058..3742 blocks 1058..1534, 1855..3742',
-      '+', '1..721', '0.0']);
-    expect(el.textContent).not.toContain('No features');
+    expect(el.textContent).not.toContain('Arnold2_tp');
+    expect(el.textContent).not.toContain('No curated features');
   });
 
   it('shows the protein-pipeline details of older families only when present', () => {
@@ -104,11 +102,6 @@ describe('FamilyFeaturesComponent', () => {
     expect(cdsView(REPBASE_CDS).details).toEqual([]);
   });
 
-  it('shows protein matches alone for an uncurated family', () => {
-    const el = render(family('DR000010029', [], [PROTEIN_MATCH]));
-    expect(headings(el)).toEqual(['Protein Matches (computed)']);
-  });
-
   it('lists other feature types in a generic table', () => {
     const other: FamilyFeature = {
       type: 'tfbs', description: 'binding site', model_start_pos: 5, model_end_pos: 9, label: 'X',
@@ -120,9 +113,11 @@ describe('FamilyFeaturesComponent', () => {
     expect(cells).toEqual(['tfbs', 'X', '5..9', 'binding site', 'factor=Y']);
   });
 
-  it('says so when a family has no features', () => {
-    const el = render(family('DF000000001', [], []));
-    expect(headings(el)).toEqual([]);
-    expect(el.textContent).toContain('No features are recorded for this family.');
+  it('says so when a family has no curated features', () => {
+    for (const features of [[], [PROTEIN_MATCH]]) {
+      const el = render(family('DR000010029', [], features));
+      expect(headings(el)).toEqual([]);
+      expect(el.textContent).toContain('No curated features are recorded for this family.');
+    }
   });
 });
