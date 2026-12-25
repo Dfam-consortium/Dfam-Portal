@@ -238,7 +238,7 @@ docs/release-notes/dfam-5.1-sources.md.]]
     - The ontology carries mappings to other TE classification systems
       (Wicker, Curcio-Derbyshire and Piegu) and synonyms such as Wicker's
       three-letter codes.
-    - It has its own version numbers, separate from Dfam's, and changes are
+    - It has its own version numbers, separate from Dfam's, and changes will be
       proposed and reviewed in the open.
 
     Retired classes are no longer listed by the Dfam API, and searches that
